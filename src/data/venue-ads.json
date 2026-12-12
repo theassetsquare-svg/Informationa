@@ -121,5 +121,19 @@
     "address_locality": "건대",
     "address_street": "",
     "confirmed": "2026-11-02"
+  },
+  "daejeon-one-night": {
+    "nickname": "홍길동",
+    "phone": "010-3242-1504",
+    "bar_label": "010-3242-1504",
+    "card": "/og/night-daejeon-one-night-hgd-98eb7b30.png",
+    "address": "",
+    "address_region": "대전",
+    "address_locality": "대전",
+    "address_street": "",
+    "confirmed": "2026-12-13",
+    "badge": "예약담당",
+    "alt": "대전원나이트 · 홍길동 · 010-3242-1504",
+    "notice": "이 페이지의 예약 연락처는 대전원나이트 예약담당 홍길동이 직접 낸 번호로, 업소 제공 정보를 그대로 실었습니다(확인일 2026-12-13). 현장 상황과 다를 수 있으니 방문 전에 확인이 필요합니다. 만 19세 미만은 출입할 수 없습니다."
   }
 }

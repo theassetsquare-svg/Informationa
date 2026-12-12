@@ -33,6 +33,8 @@ export interface VenueAd {
   strict?: boolean;
   /** 있으면 그 쪽 meta·og·twitter description 을 이 값으로(접객 낱말만 바꾼 글) */
   description?: string;
+  /** 있으면 히어로 딱지 글자를 이 값으로(대표님 2026-12-13 「광고」 글자 대신 「예약담당」) */
+  badge?: string;
 }
 
 const ads = adsData as Record<string, VenueAd>;

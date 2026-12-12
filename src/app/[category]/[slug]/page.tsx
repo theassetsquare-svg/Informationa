@@ -373,7 +373,7 @@ export default function VenueDetailPage({ params }: Props) {
           {venue.badge && <span className="venue-card-badge" style={{ marginBottom: '0.75rem' }}>{venue.badge}</span>}
           {ad && (
             <p className={ad.inquiry ? 'age-label' : 'ad-label'} style={{ fontSize: '0.8rem', color: '#9B1C1C', fontWeight: 700, marginBottom: '0.5rem' }}>
-              {!ad.inquiry && <span style={{ display: 'inline-block', background: '#222', color: '#FFF', fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', marginRight: '6px' }}>광고</span>}19세 미만 출입 금지
+              {!ad.inquiry && <span style={{ display: 'inline-block', background: '#222', color: '#FFF', fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', marginRight: '6px' }}>{ad.badge || '광고'}</span>}19세 미만 출입 금지
             </p>
           )}
           <h1>{venue.name}</h1>
