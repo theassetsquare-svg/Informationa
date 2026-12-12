@@ -11,6 +11,11 @@ import StickyPhoneBar from '../../../components/StickyPhoneBar';
 import StickyHighlight from '../../../components/StickyHighlight';
 import { ViewCounter, SecretReveal, VsVote, DailyFortune, InfiniteRecommend, SwipeGallery, BeforeAfter, TimeAttack, ReviewHighlight, MiniMap } from '../../../components/EngagementSuite';
 
+/* 2026-12-13 답십리·안산·청주 가게 쪽 3곳 삭제(대표님 12-11 「전부 삭제」) — venues.json 에서 뺀 자리(옛 순번 9 · 35 · 42)를 비워 두고 셈해
+   다른 가게의 글 씨앗(vIdx)이 밀리지 않게 한다(지운 쪽 말고는 글이 그대로). */
+const REMOVED_SLOTS = [9, 35, 42];
+function keptSlot(i: number): number { if (i < 0) return i; let j = i; for (const r of REMOVED_SLOTS) if (r <= j) j++; return j; }
+
 interface Props { params: { category: string; slug: string } }
 
 /* ── slug → content slug 명시적 매핑 (1:1 관계, 중복 방지) ── */
@@ -76,7 +81,6 @@ const CONTENT_MAP: Record<string, string> = {
   'haeundae-goguryeo': 'haeundae-goguryeo',
   'ilsan-myeongwolgwan-yojeong': 'ilsan-myeongwolgwan-yojeong',
   'gangnam-juliana-night': 'gangnam-juliana-night',
-  'dapsimni-dontellmama-night': 'dapsimni-dontellmama-night',
   'gangseo-night': 'gangseo-night',
   'yeongdeungpo-terminal-night': 'yeongdeungpo-terminal-night',
   'nowon-hobak-night': 'nowon-hobak-night',
@@ -98,13 +102,11 @@ const CONTENT_MAP: Record<string, string> = {
   'bucheon-merit-night': 'bucheon-merit-night',
   'bucheon-gorae-night': 'bucheon-gorae-night',
   'ansan-hit-night': 'ansan-hit-night',
-  'ansan-dontellmama-night': 'ansan-dontellmama-night',
   'cheonan-stardom-night': 'cheonan-stardom-night',
   'cheonan-korea-night': 'cheonan-korea-night',
   'daejeon-one-night': 'daejeon-one-night',
   'daejeon-bongmyeong-night': 'daejeon-bongmyeong-night',
   'daejeon-hangukgwan-night': 'daejeon-hangukgwan-night',
-  'cheongju-dontellmama-night': 'cheongju-dontellmama-night',
   'cheongju-hobak-night': 'cheongju-hobak-night',
   'seosan-hobak-night': 'seosan-hobak-night',
   'daegu-hangukgwan-night': 'daegu-hangukgwan-night',
@@ -143,7 +145,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const venue = getVenueBySlug(params.slug);
   if (!venue) return { title: '페이지를 찾을 수 없습니다' };
   const allV = getAllVenues();
-  const vIdx = allV.findIndex(v => v.slug === params.slug);
+  const vIdx = keptSlot(allV.findIndex(v => v.slug === params.slug));
   const gc = generateGoldContent(venue, vIdx);
   const url = `${SITE_URL}/${venue.cat_slug}/${venue.slug}/`;
   /* 광고 칸(venue-ads.json)이 있는 가게만 — og·twitter 그림을 4줄 카드로 · alt 는 규격 글자 */
@@ -178,7 +180,7 @@ export default function VenueDetailPage({ params }: Props) {
   if (!venue) return <div className="container section"><h1>페이지를 찾을 수 없습니다</h1></div>;
 
   const allV = getAllVenues();
-  const vIdx = allV.findIndex(v => v.slug === venue.slug);
+  const vIdx = keptSlot(allV.findIndex(v => v.slug === venue.slug));
   const gc = generateGoldContent(venue, vIdx);
   const related = getRelatedVenues(venue, 3);
   const year = new Date().getFullYear();

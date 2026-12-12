@@ -1,11 +1,6 @@
 {
   "_설명": "정리68-3(2026-11-07) 보호 쪽 11 — 가게마다 대표 쪽으로 가는 링크 1개. 쪽 틀(src/app/[category]/[slug]/page.tsx)이 slug 로 찾아 본문 끝(기본 정보 앞)에 문단 하나로 그린다. 주소 출처 = scripts/rank/consolidate-plan.mjs --plan --site=hh (2026-11-07 23:4x). 글은 쪽마다 다르게 손으로 씀.",
   "links": {
-    "cheongju-dontellmama-night": {
-      "before": "이 가게 이야기는 다른 쪽에서도 이어진다. ",
-      "text": "청주돈텔마마나이트를 한 쪽에 모아 정리한 안내",
-      "after": "를 같이 보면 빠진 부분이 채워진다."
-    },
     "cheongju-hobak-night": {
       "before": "여기서 다 못 적은 내용은 ",
       "text": "청주호박나이트 홀 안내 쪽",
@@ -58,7 +53,6 @@
     }
   },
   "urls": {
-    "cheongju-dontellmama-night": "https://townlife-note.netlify.app/cheongju-dontellmama-night/",
     "cheongju-hobak-night": "https://g.nolcool.com/hall/cheongju-hobak-night/",
     "daejeon-one-night": "https://g.nolcool.com/hall/daejeon-one/",
     "indeogwon-gukbingwan-night": "https://d.nolcool.com/area/indeokwon-gukbinkwan-1/",

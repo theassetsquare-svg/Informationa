@@ -326,41 +326,6 @@
     "seo_extra": "독산에서 가장 넓은 홀. 국빈관이라는 간판이 허세가 아니다."
   },
   {
-    "name": "답십리돈텔마마나이트",
-    "category": "나이트",
-    "cat_slug": "night",
-    "region": "서울답십리",
-    "region_slug": "seoul-dapsimni",
-    "district": "답십리",
-    "district_slug": "dapsimni",
-    "slug": "dapsimni-dontellmama-night",
-    "address": "",
-    "phone": "",
-    "hours": "",
-    "station": "",
-    "thumbnail": "",
-    "image_alt": "답십리돈텔마마나이트",
-    "badge": null,
-    "tags": [
-      "답십리"
-    ],
-    "map_url": "",
-    "card_hook": "답십리 비밀의 밤, 엄마한테 말하지 마세요",
-    "card_value": "",
-    "card_tags": [
-      "답십리"
-    ],
-    "keywords": [
-      "답십리돈텔마마나이트",
-      "서울답십리",
-      "나이트"
-    ],
-    "source_urls": [],
-    "nickname": "",
-    "nickname_phone": "",
-    "seo_extra": "답십리 골목 안쪽. 돈텔마마라는 비밀을 지키는 곳."
-  },
-  {
     "name": "강서나이트",
     "category": "나이트",
     "cat_slug": "night",
@@ -1274,42 +1239,6 @@
     "seo_extra": "안산 히트. 중앙역 공단 직장인 퇴근 후 합류 포인트."
   },
   {
-    "name": "안산돈텔마마나이트",
-    "category": "나이트",
-    "cat_slug": "night",
-    "region": "안산",
-    "region_slug": "ansan",
-    "district": "안산",
-    "district_slug": "ansan",
-    "slug": "ansan-dontellmama-night",
-    "address": "",
-    "phone": "",
-    "hours": "",
-    "station": "",
-    "thumbnail": "",
-    "image_alt": "안산돈텔마마나이트",
-    "badge": null,
-    "tags": [
-      "안산"
-    ],
-    "map_url": "",
-    "card_hook": "안산의 비밀 파티, 오늘 밤은 비밀로 해주세요",
-    "card_value": "",
-    "card_tags": [
-      "안산",
-      "돈텔마마"
-    ],
-    "keywords": [
-      "안산돈텔마마나이트",
-      "안산",
-      "나이트"
-    ],
-    "source_urls": [],
-    "nickname": "",
-    "nickname_phone": "",
-    "seo_extra": "안산 돈텔마마. 비밀스러운 분위기가 매력."
-  },
-  {
     "name": "천안스타돔나이트",
     "category": "나이트",
     "cat_slug": "night",
@@ -1528,42 +1457,6 @@
     "nickname": "",
     "nickname_phone": "",
     "seo_extra": "대전 한국관. 유성 온천 상권 도보 거리 야간 무대."
-  },
-  {
-    "name": "청주돈텔마마나이트",
-    "category": "나이트",
-    "cat_slug": "night",
-    "region": "청주",
-    "region_slug": "cheongju",
-    "district": "청주",
-    "district_slug": "cheongju",
-    "slug": "cheongju-dontellmama-night",
-    "address": "",
-    "phone": "",
-    "hours": "",
-    "station": "",
-    "thumbnail": "",
-    "image_alt": "청주돈텔마마나이트",
-    "badge": null,
-    "tags": [
-      "청주"
-    ],
-    "map_url": "",
-    "card_hook": "청주 돈텔마마, 충북 1등 비밀 파티 장소",
-    "card_value": "",
-    "card_tags": [
-      "청주",
-      "돈텔마마"
-    ],
-    "keywords": [
-      "청주돈텔마마나이트",
-      "청주",
-      "나이트"
-    ],
-    "source_urls": [],
-    "nickname": "",
-    "nickname_phone": "",
-    "seo_extra": "청주 돈텔마마. 성안길 뒷편 입소문 전용 공간."
   },
   {
     "name": "청주호박나이트",

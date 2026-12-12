@@ -115,8 +115,6 @@ A: 아닙니다. 만 19세 이상 성인 대상입니다.
   https://hh.nolcool.com/night/suyu-shampoo-night/
 - 독산국빈관나이트 (서울독산)
   https://hh.nolcool.com/night/doksan-gukbingwan-night/
-- 답십리돈텔마마나이트 (서울답십리)
-  https://hh.nolcool.com/night/dapsimni-dontellmama-night/
 - 강서나이트 (서울강서)
   https://hh.nolcool.com/night/gangseo-night/
 - 영등포터미널나이트 (서울영등포)
@@ -167,8 +165,6 @@ A: 아닙니다. 만 19세 이상 성인 대상입니다.
   https://hh.nolcool.com/night/bucheon-gorae-night/
 - 안산히트나이트 (안산)
   https://hh.nolcool.com/night/ansan-hit-night/
-- 안산돈텔마마나이트 (안산)
-  https://hh.nolcool.com/night/ansan-dontellmama-night/
 - 천안스타돔나이트 (천안)
   https://hh.nolcool.com/night/cheonan-stardom-night/
 - 천안코리아나이트 (천안)
@@ -181,8 +177,6 @@ A: 아닙니다. 만 19세 이상 성인 대상입니다.
   https://hh.nolcool.com/night/daejeon-bongmyeong-night/
 - 대전한국관나이트 (대전)
   https://hh.nolcool.com/night/daejeon-hangukgwan-night/
-- 청주돈텔마마나이트 (청주)
-  https://hh.nolcool.com/night/cheongju-dontellmama-night/
 - 청주호박나이트 (청주)
   https://hh.nolcool.com/night/cheongju-hobak-night/
 - 서산호박나이트 (서산)
