@@ -1,109 +1,62 @@
 import type { Metadata } from 'next';
-import { SITE_URL, SITE_NAME } from '../../lib/venues';
-import ChatClient from '../../components/ChatClient';
+import { SITE_URL, SITE_NAME } from '@/lib/venues';
+
+const T = '오늘 어디 가지? 네 가지만 정하면 금방 좁혀진다';
+const D = '누구와 가는지, 어느 동네인지, 앉을지 설지, 몇 시에 나올지. 이 네 가지만 정하면 갈 곳이 몇 개로 줄어든다. 답마다 바로 볼 목록을 이어 두었고, 처음 가는 사람이 자주 묻는 여섯 가지에도 짧게 답했다. 일행과 돌려 보며 하나씩 고르자.';
 
 export const metadata: Metadata = {
-  title: 'AI 맞춤 추천 상담 — 예산·지역·무드별 질의응답',
-  description: '예산, 지역, 원하는 분위기를 말하면 딱 맞는 업소를 골라주는 AI 상담. 곧 오픈 예정.',
+  title: T,
+  description: D,
   alternates: { canonical: SITE_URL + '/chat/' },
-  openGraph: {
-    title: 'AI 맞춤 추천 상담 — 예산·지역·무드별 질의응답',
-    description: '예산, 지역, 분위기를 말하면 맞춤 업소를 골라주는 AI 상담.',
-    url: SITE_URL + '/chat/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
-    images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }],
-  },
+  openGraph: { title: T, description: D, url: SITE_URL + '/chat/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website', images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }] },
 };
 
-const quickLinks = [
-  { label: '밤문화 성향 테스트', href: '/quiz/', desc: '10개 질문으로 나에게 맞는 유형을 찾아보자' },
-  { label: '오늘 갈 곳 룰렛', href: '/roulette/', desc: '운명에 맡기고 싶다면 룰렛을 돌려보자' },
-  { label: '업소 VS 대결', href: '/vs/', desc: '두 곳 중 어디가 나을까? 투표하고 확인하자' },
+const STEPS = [
+  { q: '누구와 가나', a: [['친구 여럿', '/nights/', '나이트부터 보기'], ['둘이서', '/lounges/', '라운지부터 보기'], ['회사 사람들', '/rooms/', '룸부터 보기'], ['어른을 모시고', '/yojeongs/', '요정부터 보기']] },
+  { q: '어느 동네인가', a: [['집에서 가까운 곳', '/map/', '동네별로 세어 보기'], ['아직 모르겠다', '/roulette/', '한 곳 뽑아 보기']] },
+  { q: '앉을까 설까', a: [['서서 음악을 듣고 싶다', '/clubs/', '클럽 보기'], ['앉아서 이야기하고 싶다', '/lounges/', '라운지 보기'], ['말을 걸어 주면 좋겠다', '/hoppas/', '호빠 보기']] },
+  { q: '몇 시에 나올까', a: [['막차 전에', '/safety/', '돌아오는 길 보기'], ['늦게까지', '/events/', '늦게 여는 날 보기']] },
+];
+
+const FAQ = [
+  ['처음인데 혼자 가도 괜찮을까?', '괜찮다. 문을 연 직후에 가서 벽을 등지는 가장자리 자리에 앉으면 편하다. 집에 도착했다고 알릴 사람을 한 명 정해 두자.'],
+  ['얼마를 챙겨야 하나?', '가게마다 달라서 전화로 묻는 것이 맞다. 무엇이 기본으로 들어가는지, 더 시키면 얼마가 붙는지 두 가지를 물어보자.'],
+  ['무엇을 입어야 하나?', '슬리퍼와 운동복만 피하면 대부분 무난하다. 헷갈리면 옷차림 쪽을 보고, 그래도 모르겠으면 가게에 묻자.'],
+  ['신분증을 두고 왔다면?', '사진으로는 안 받는 곳이 많다. 가까우면 다녀오고, 멀면 오늘은 밥집으로 바꾸는 편이 낫다.'],
+  ['예약을 꼭 해야 하나?', '다섯 명이 넘거나 금요일, 토요일이라면 하는 편이 낫다. 날짜, 사람 수, 도착 시각을 차례로 말하면 된다.'],
+  ['차를 가져가도 되나?', '한 잔이라도 마실 거라면 두고 가자. 주차할 자리가 있는지는 가게에 따로 물어야 한다.'],
 ];
 
 export default function ChatPage() {
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
   return (
-    <>
-      <section style={{ padding: '1rem 0 0' }}>
-        <div className="container">
-          <div className="breadcrumb">
-            <a href="/" target="_blank" rel="noopener noreferrer">홈</a>
-            <span>&rsaquo;</span> AI 상담
+    <section className="section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <div className="container narrow">
+        <div className="breadcrumb">
+          <a href="/" target="_blank" rel="noopener noreferrer">홈</a>
+          <span>&rsaquo;</span> 네 가지로 고르기
+        </div>
+        <h1 style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>오늘 어디 가지, 네 가지만 정하자</h1>
+        <p style={{ color: 'var(--text-sub)', marginBottom: '2rem' }}>위에서부터 하나씩 골라 누르면 된다.</p>
+        {STEPS.map((s, i) => (
+          <div key={s.q} style={{ marginBottom: '1.5rem', padding: '1.25rem', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg-card)' }}>
+            <h2 style={{ fontSize: '1.1rem', marginBottom: '0.75rem' }}>{i + 1}. {s.q}</h2>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+              {s.a.map(([w, u, l]) => (
+                <li key={w} style={{ marginBottom: '0.4rem' }}>{w}: <a href={u} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)', fontWeight: 700 }}>{l}</a></li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
-
-      <section style={{ padding: '2rem 0 0' }}>
-        <div className="container narrow">
-          <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>맞춤 추천 상담</h1>
-          <p style={{ textAlign: 'center', color: 'var(--text-sub)', marginBottom: '2rem' }}>
-            예산·지역·분위기를 말하면 딱 맞는 곳을 골라준다.
-          </p>
-
-          {/* 채팅 영역 (client component) */}
-          <ChatClient />
-        </div>
-      </section>
-
-      {/* 그동안 이것들을 둘러보세요 */}
-      <section style={{ padding: '2.5rem 0', background: 'var(--bg-alt)' }}>
-        <div className="container narrow">
-          <h2 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>그동안 이것들을 둘러보세요</h2>
-          <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-            상담이 오픈될 때까지, 이 서비스들을 이용해 보세요.
-          </p>
-          <div style={{ display: 'grid', gap: '1rem' }}>
-            {quickLinks.map(link => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'block', padding: '1.5rem',
-                  background: 'var(--bg-card)', border: '1px solid var(--border)',
-                  borderRadius: '16px', textDecoration: 'none',
-                  color: 'var(--text)', transition: 'border-color 0.2s, box-shadow 0.2s',
-                }}
-              >
-                <h3 style={{ fontSize: '1.05rem', color: 'var(--purple)', marginBottom: '0.25rem' }}>
-                  {link.label} →
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)' }}>
-                  {link.desc}
-                </p>
-              </a>
-            ))}
+        ))}
+        <h2 style={{ marginTop: '2.5rem', marginBottom: '1rem' }}>처음 가는 사람이 자주 묻는 것</h2>
+        {FAQ.map(([q, a]) => (
+          <div key={q} style={{ marginBottom: '1.25rem' }}>
+            <h3 style={{ fontSize: '1rem', marginBottom: '0.25rem' }}>{q}</h3>
+            <p style={{ lineHeight: 1.7 }}>{a}</p>
           </div>
-        </div>
-      </section>
-
-      {/* 자주 하는 질문 미리보기 */}
-      <section style={{ padding: '2.5rem 0' }}>
-        <div className="container narrow">
-          <h2 style={{ marginBottom: '1.5rem' }}>자주 하는 질문</h2>
-          <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-            곧 오픈하면 이런 질문에 답해줄 예정이다.
-          </p>
-          <div style={{ display: 'grid', gap: '0.75rem' }}>
-            {[
-              '오늘 강남에서 갈만한 클럽 추천해줘',
-              '처음인데 혼자 가도 괜찮을까?',
-              '예산 5만 원으로 갈 수 있는 곳은?',
-              '이태원에서 테크노 듣고 싶은데 어디?',
-              '드레스코드 없는 곳 알려줘',
-              '2차로 갈 만한 라운지 추천해줘',
-            ].map((q, i) => (
-              <div key={i} style={{
-                padding: '0.875rem 1.25rem', background: 'var(--bg-card)',
-                border: '1px solid var(--border)', borderRadius: '10px',
-                fontSize: '0.9rem', color: 'var(--text-sub)',
-              }}>
-                &ldquo;{q}&rdquo;
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+        ))}
+      </div>
+    </section>
   );
 }

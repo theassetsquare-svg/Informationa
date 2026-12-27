@@ -3,8 +3,8 @@ import { SITE_URL } from '../../../lib/venues';
 import { SITE_NAME } from '../../../lib/gold-content';
 
 export const metadata: Metadata = {
-  title: '커뮤니티 이용규칙',
-  description: '커뮤니티 이용규칙과 신고 정책 안내.',
+  title: '글 올리기 전에 이것만, 커뮤니티에서 지키는 다섯 가지',
+  description: '욕설과 남의 전화번호, 확인 안 된 말은 올리지 않는다. 어떤 글이 지워지는지, 규칙을 어기면 어떻게 되는지, 다녀온 이야기를 쓸 때 날짜와 사람 수를 왜 적어야 하는지 차례로 정리했다. 처음 글을 쓰기 전에 한 번 읽어 두면 지워질 일이 없다.',
   alternates: { canonical: SITE_URL + '/community/guidelines/' },
 };
 
@@ -18,7 +18,7 @@ export default function GuidelinesPage() {
           <a href="/community/" target="_blank" rel="noopener noreferrer">커뮤니티</a>
           <span>&rsaquo;</span> 이용규칙
         </div>
-        <h1 style={{ marginTop: '1rem' }}>커뮤니티 이용규칙</h1>
+        <h1 style={{ marginTop: '1rem' }}>커뮤니티에서 지키는 다섯 가지</h1>
 
         <div style={{ marginTop: '2rem' }}>
           <h2>기본 원칙</h2>

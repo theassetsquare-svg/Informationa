@@ -11,9 +11,9 @@ function calculateBAC(weightKg: number, drinks: number, gender: 'male' | 'female
 
 function getBACLevel(bac: number): { level: string; color: string; message: string } {
   if (bac === 0) return { level: '맑은 상태', color: '#16A34A', message: '음주 전이다.' };
-  if (bac < 0.03) return { level: '미세 음주', color: '#16A34A', message: '가벼운 기분 전환 수준. 운전은 가능하지만 주의.' };
-  if (bac < 0.05) return { level: '경미한 음주', color: '#EAB308', message: '판단력이 약간 저하된다. 운전 면허 정지 기준(0.03%)을 초과했다.' };
-  if (bac < 0.08) return { level: '음주 상태', color: '#F97316', message: '반응 속도가 느려진다. 절대 운전 금지. 면허 취소 기준(0.08%)에 근접.' };
+  if (bac < 0.03) return { level: '조금 마신 상태', color: '#B45309', message: '어림값이 낮아도 운전은 안 된다. 한 잔이라도 마셨다면 차를 두고 가자.' };
+  if (bac < 0.05) return { level: '면허 정지 기준 넘음', color: '#EAB308', message: '판단력이 약간 저하된다. 운전 면허 정지 기준(0.03%)을 초과했다.' };
+  if (bac < 0.08) return { level: '음주 상태', color: '#F97316', message: '반응이 느려진다. 운전은 안 된다. 면허 취소 기준(0.08%)에 가깝다.' };
   if (bac < 0.15) return { level: '만취 상태', color: '#DC2626', message: '운동 기능과 판단력이 크게 저하된다. 면허 취소 수준이다.' };
   return { level: '위험 수준', color: '#7F1D1D', message: '의식 혼미 가능성. 즉시 음주를 중단하고 물을 마셔라.' };
 }

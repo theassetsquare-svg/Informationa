@@ -3,34 +3,33 @@ import { SITE_URL, SITE_NAME } from '../../lib/venues';
 import SafetyClient from '../../components/SafetyClient';
 
 export const metadata: Metadata = {
-  title: '무사 귀가 체크리스트 — 음주량 계산기·긴급번호 포함',
-  description: '혈중알코올농도 측정, 긴급 연락처 모음, 심야 택시 확보법, 위치 공유 설정 가이드. 즐기되 안전하게 돌아오는 법.',
+  title: '막차 놓친 새벽, 집까지 무사히 가는 순서',
+  description: '한 잔 마신 뒤 운전대를 잡아도 될까. 몸무게와 마신 잔을 넣으면 어림값이 나오는 계산기와 급할 때 누를 번호, 늦은 밤 택시 잡는 자리, 친구에게 내 위치 보내는 법을 한 쪽에 모았다. 휴대전화 배터리가 남아 있을 때 읽어 두자.',
   alternates: { canonical: SITE_URL + '/safety/' },
   openGraph: {
-    title: '무사 귀가 체크리스트 — 음주량 계산기·긴급번호 포함',
-    description: '혈중알코올농도 측정, 긴급 연락처, 심야 택시 확보법.',
+    title: '막차 놓친 새벽, 집까지 무사히 가는 순서',
+    description: '한 잔 마신 뒤 운전대를 잡아도 될까. 몸무게와 마신 잔을 넣으면 어림값이 나오는 계산기와 급할 때 누를 번호, 늦은 밤 택시 잡는 자리, 친구에게 내 위치 보내는 법을 한 쪽에 모았다. 휴대전화 배터리가 남아 있을 때 읽어 두자.',
     url: SITE_URL + '/safety/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
     images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }],
   },
 };
 
 const emergencyNumbers = [
-  { name: '경찰', number: '112', desc: '범죄 신고, 긴급 상황' },
-  { name: '소방·구급', number: '119', desc: '화재, 응급 환자, 구조' },
-  { name: '대리운전', number: '1588-5000', desc: '카카오 대리운전 (전국)' },
-  { name: '여성 긴급 전화', number: '1366', desc: '성폭력·가정폭력 상담 (24시간)' },
-  { name: '음주 운전 신고', number: '182', desc: '음주 운전 목격 시 신고' },
-  { name: '응급 의료 정보', number: '1339', desc: '응급 의료 상담 (24시간)' },
+  { name: '경찰', number: '112', desc: '위험할 때, 음주 운전 차를 보았을 때' },
+  { name: '소방·구급', number: '119', desc: '불, 구급차, 지금 여는 병원을 찾을 때' },
+  { name: '여성 긴급 전화', number: '1366', desc: '도움이 필요할 때 (24시간)' },
+  { name: '경찰 민원', number: '182', desc: '잃어버린 물건, 사람을 찾을 때' },
+  { name: '관광 통역 안내', number: '1330', desc: '외국 손님과 함께라면' },
 ];
 
 const safeReturnTips = [
   {
     title: '교통편을 미리 확보하자',
     items: [
-      '카카오T, 타다 앱을 미리 설치하고 결제 수단을 등록하자',
-      '지하철 막차 시간 확인 (보통 23:30~00:00 사이 마지막 열차)',
+      '택시 앱을 미리 깔고 결제할 카드까지 넣어 두자',
+      '지하철 막차는 노선과 요일마다 다르다. 저녁에 미리 찾아 두자',
       '심야 버스 노선 미리 검색 (N버스)',
-      '대리운전 번호를 연락처에 저장해두자',
+      '차를 가져왔다면 대리운전 앱도 미리 깔아 두자',
     ],
   },
   {
@@ -38,7 +37,7 @@ const safeReturnTips = [
     items: [
       '술 한 잔당 물 한 잔을 함께 마시자',
       '빈속에 마시지 말 것. 출발 전에 식사하자',
-      '권유를 거절할 줄 알아야 한다. "오늘은 여기까지"라고 말하자',
+      '그만 마시고 싶을 때는 「오늘은 여기까지」라고 말하자',
       '음료를 자리에 두고 간 사이 다른 사람이 무언가를 넣을 수 있다. 자리를 비운 음료는 버리자',
     ],
   },
@@ -69,16 +68,16 @@ export default function SafetyPage() {
         <div className="container">
           <div className="breadcrumb">
             <a href="/" target="_blank" rel="noopener noreferrer">홈</a>
-            <span>&rsaquo;</span> 안전 가이드
+            <span>&rsaquo;</span> 돌아오는 길
           </div>
         </div>
       </section>
 
       <section style={{ padding: '2rem 0 3rem' }}>
         <div className="container narrow">
-          <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>안전 가이드</h1>
+          <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>집까지 무사히 가는 순서</h1>
           <p style={{ textAlign: 'center', color: 'var(--text-sub)', marginBottom: '2.5rem' }}>
-            즐거운 밤을 위한 필수 정보. 안전하게 놀고, 안전하게 돌아오자.
+            급한 번호와 돌아갈 길을 미리 봐 두면 새벽에 덜 헤맨다.
           </p>
 
           {/* 음주 계산기 (client component) */}
@@ -204,7 +203,7 @@ export default function SafetyPage() {
             border: '1px solid var(--border-accent)', borderRadius: '12px',
           }}>
             <p style={{ fontWeight: 700, color: 'var(--purple)', fontSize: '1rem' }}>
-              안전한 밤은 사전 준비에서 시작된다. 즐기되, 무사히 돌아오자.
+              집에 도착하면 일행에게 한 줄 남기자. 그때 오늘 밤이 끝난다.
             </p>
           </div>
         </div>

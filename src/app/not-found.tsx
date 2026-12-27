@@ -61,7 +61,7 @@ export default function NotFound() {
             </div>
             <div className="faq-item">
               <p className="faq-q">Q. 혼자 가도 괜찮나?</p>
-              <p className="faq-a">물론이다. 바 카운터가 있는 곳이면 어색하지 않다. 혼자 오는 손님이 생각보다 많다.</p>
+              <p className="faq-a">물론이다. 바 카운터가 있는 곳이면 어색하지 않다. 문을 연 직후에 가면 더 편하다.</p>
             </div>
           </div>
         </div>

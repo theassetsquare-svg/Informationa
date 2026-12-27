@@ -46,12 +46,12 @@ export default function HomePage() {
   };
 
   const catDescs: Record<string, string> = {
-    club: '비트 위에서 밤을 보내는 곳',
-    night: '테이블과 격식의 전통 문화',
+    club: '서서 음악을 듣는 곳',
+    night: '앉아서 쉬다가 일어나는 곳',
     lounge: '잔을 기울이며 나누는 대화',
     room: '문 닫으면 우리만의 공간',
     yojeong: '한정식과 국악의 풍류',
-    hoppa: '여성을 위한 고급 선택',
+    hoppa: '말을 걸어 주는 곳',
   };
 
   const catIcons: Record<string, string> = {
@@ -73,7 +73,7 @@ export default function HomePage() {
             전국 나이트·클럽·라운지<br />주소와 시각부터 보자
           </h1>
           <p style={{ color: '#555', marginBottom: '1.25rem', fontSize: '0.95rem' }}>
-            전국 {allVenues.length}곳 · {year}년 현장 확인 · 매주 업데이트
+            전국 {allVenues.length}곳의 주소와 여는 시각
           </p>
           <SearchBar venues={allVenues} />
         </div>
@@ -153,9 +153,9 @@ export default function HomePage() {
           <h2>지금 이 시간, 어디가 좋을까</h2>
           <div style={{ display: 'grid', gap: '0.75rem' }}>
             {[
-              { t: '19~22시 · 워밍업', d: '라운지에서 칵테일 한 잔. 요정에서 한정식 코스. 저녁부터 자연스럽게 밤으로 이어진다.' },
-              { t: '22~01시 · 피크타임', d: '테이블석이 가장 뜨거운 시간. 플로어 입장 대기가 시작된다. 일찍 움직이는 게 유리하다.' },
-              { t: '01~05시 · 심야', d: '진짜 밤은 자정 넘어서. 에너지가 정점에 달하는 하이라이트. 귀가 앱 미리 준비하자.' },
+              { t: '저녁 7시부터 10시', d: '문을 막 연 곳이 많아 자리를 고를 수 있다. 이야기하러 간다면 이때가 낫다.' },
+              { t: '밤 10시부터 새벽 1시', d: '사람이 많아지는 때다. 일행과 다시 만날 자리를 정해 두고 들어가자.' },
+              { t: '새벽 1시부터 5시', d: '닫기 두 시간 전까지는 도착해야 아쉽지 않다. 돌아갈 차부터 정해 두자.' },
             ].map(item => (
               <div key={item.t} style={{ padding: '1.25rem', background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: '12px' }}>
                 <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem', color: '#4F46E5' }}>{item.t}</h3>
@@ -211,7 +211,7 @@ export default function HomePage() {
           <h2>자주 묻는 질문</h2>
           {[
             { q: '처음인데 어디부터 가면 좋을까?', a: '테이블 문화가 궁금하면 수유·노원 쪽 나이트. 대형 플로어를 원하면 강남 클럽. 조용한 곳이면 압구정 라운지가 좋다.' },
-            { q: '혼자 가도 괜찮은가?', a: '바 카운터가 있는 라운지라면 어색하지 않다. 1인 방문 손님은 생각보다 많다.' },
+            { q: '혼자 가도 괜찮은가?', a: '바 카운터가 있는 라운지라면 어색하지 않다. 문을 연 직후에 가면 더 편하다.' },
             { q: '복장 규정이 있나?', a: '깔끔한 캐주얼이 기본. 강남·청담권은 슬리퍼·트레이닝복 입장을 제한하는 곳이 많다.' },
             { q: '궁금한 게 더 있으면?', a: '각 업소 상세 페이지에서 전화번호를 확인할 수 있다. 전화 문의가 가장 정확하다.' },
             { q: '새벽에 귀가는 어떻게?', a: '카카오T 미리 설치. 지하철 막차는 자정 전후니 시간을 체크하자.' },
@@ -230,7 +230,7 @@ export default function HomePage() {
           <h2 style={{ marginBottom: '1rem' }}>읽을거리</h2>
           <div style={{ display: 'grid', gap: '0.75rem' }}>
             {[
-              { title: '처음 가는 사람을 위한 완벽 안내서', cat: '나이트', id: 'beginner-night-guide' },
+              { title: '처음 가는 사람을 위한 안내', cat: '나이트', id: 'beginner-night-guide' },
               { title: '클럽 vs 나이트, 뭐가 다른 거야?', cat: '클럽·나이트', id: 'club-vs-night' },
               { title: '혼자 가도 괜찮을까? 가기 전에 정할 것', cat: '전체', id: 'solo-visit-review' },
             ].map(m => (

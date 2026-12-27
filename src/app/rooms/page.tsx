@@ -1,44 +1,37 @@
 import type { Metadata } from 'next';
 import { getVenuesByCategory, SITE_URL } from '../../lib/venues';
-import { getCategoryContent, SITE_NAME } from '../../lib/gold-content';
+import { SITE_NAME } from '../../lib/gold-content';
 import CategoryPage from '../../components/CategoryPage';
 
-const cat = getCategoryContent('room');
 const venues = getVenuesByCategory('room');
 
 export const metadata: Metadata = {
-  title: '프라이빗 룸 엄선 2곳 — 문 닫으면 우리만의 공간', description: cat.description,
+  title: '회식 날짜 잡혔다면, 문 닫고 앉는 룸 두 곳', description: '일산과 부산 해운대의 룸 두 곳을 적었다. 가까운 역과 여는 시각, 쉬는 요일이 확인된 것은 그대로 썼다. 몇 명이 가는지, 몇 시에 도착하는지, 돌아갈 차는 어떻게 할지까지 모임을 맡은 사람이 전화 한 통으로 끝낼 수 있게 순서를 정리했다.',
   alternates: { canonical: SITE_URL + '/rooms/' },
-  openGraph: { title: '프라이빗 룸 엄선 2곳 — 문 닫으면 우리만의 공간', description: cat.description, url: SITE_URL + '/rooms/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website', images: [{ url: SITE_URL + '/og/rooms.png', width: 1200, height: 1200 }] },
+  openGraph: { title: '회식 날짜 잡혔다면, 문 닫고 앉는 룸 두 곳', description: '일산과 부산 해운대의 룸 두 곳을 적었다. 가까운 역과 여는 시각, 쉬는 요일이 확인된 것은 그대로 썼다. 몇 명이 가는지, 몇 시에 도착하는지, 돌아갈 차는 어떻게 할지까지 모임을 맡은 사람이 전화 한 통으로 끝낼 수 있게 순서를 정리했다.', url: SITE_URL + '/rooms/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website', images: [{ url: SITE_URL + '/og/rooms.png', width: 1200, height: 1200 }] },
 };
 
 export default function RoomsPage() {
   return (
     <CategoryPage
-      heading={cat.heading}
-      intro={cat.intro}
-      body="룸은 문을 닫는 순간 오롯이 우리만의 공간이 되는, 프라이버시가 보장되는 밤문화 형태다. 비즈니스 접대에서 중요한 것은 대화의 격인데, 옆 테이블 소음이 없는 독립된 공간에서는 대화의 깊이가 달라진다. 회식, 동창 모임, 기념일, 생일 파티 등 격식과 자유가 동시에 필요한 자리에 가장 적합하다. 입장하면 전담 매니저가 배정되어 음료 주문부터 분위기 연출까지 세심하게 챙겨준다. 방 크기는 4인용 소형부터 20인 이상 대형까지 다양하므로, 인원수에 맞는 사이즈를 미리 확인하고 예약하는 것이 핵심이다. 방이 너무 크면 썰렁하고, 너무 작으면 답답하기 때문이다. 주요 상권은 일산·강남 일대이며, 주말 저녁은 빠르게 마감되니 최소 하루 전 예약이 필수다. 픽업이 되는 곳도 있으니 전화 문의 시 함께 확인하면 편리하다. 노래방 시설을 갖춘 곳도 있어 2차 이동 없이 한 공간에서 모임을 마무리할 수 있다는 것도 장점이다. 놀쿨에서 방 크기별 특징, 서비스 수준, 접근성을 비교하고 목적에 딱 맞는 공간을 선택하자."
+      heading='여럿이 모이는 날, 룸 두 곳'
+      intro='문을 닫고 우리끼리 앉는 자리다. 모임을 맡았다면 가게를 고르기 전에 사람 수부터 세자.'
+      body={[
+        '전화할 때는 날짜, 사람 수, 도착 시각을 차례로 말하면 빠르다. 어른을 모시는 자리인지 친구끼리인지도 알려 주면 자리를 정하기 쉽다. 사람 수가 바뀌면 바로 다시 전화하자.',
+        '방을 언제까지 쓸 수 있는지, 계산에 무엇이 들어가는지는 앉기 전에 물어본다. 다 모인 뒤에 함께 들어가면 자리와 계산이 꼬이지 않는다.',
+      ]}
       guide={{
-        title: '처음이세요?',
+        title: '모임을 맡은 사람의 순서',
         items: [
-          '전화로 인원수와 목적을 미리 알리면 최적의 방 사이즈를 추천받을 수 있다',
-          '주말 저녁은 빨리 마감된다. 최소 하루 전 사전 예약이 필수다',
-          '접대 목적이라면 방 크기와 인테리어 분위기를 미리 확인하고 가는 것이 좋다',
-          '전담 매니저가 배정되니 필요한 것이 있으면 바로 요청하면 된다',
-          '픽업 서비스가 가능한 곳도 있다. 예약 시 전화로 함께 문의하자',
-          '인원 변동이 있을 수 있으면 조금 넉넉한 사이즈의 방을 잡는 것이 편하다',
-          '주차 가능 여부를 미리 확인하자. 대형 건물 내 위치한 곳은 주차가 수월하다',
+          '사람 수를 끝까지 센다. 늦게 오는 사람도 넣는다',
+          '쉬는 요일을 확인하고 날짜를 잡는다',
+          '도착 시각을 담당에게 말해 둔다',
+          '건물 이름과 층을 일행 모두에게 보낸다',
+          '집이 같은 방향인 사람끼리 돌아갈 차를 미리 묶는다',
         ],
       }}
-      timeslots={[
-        { time: '평일 저녁', level: '여유', bar: '40%' },
-        { time: '금요일 19~22시', level: '활발', bar: '85%' },
-        { time: '토요일 19~22시', level: '피크', bar: '95%' },
-        { time: '일요일', level: '한산', bar: '15%' },
-      ]}
       venues={venues}
-      catLabel="프라이빗"
-      year={new Date().getFullYear()}
+      catLabel="룸"
     />
   );
 }

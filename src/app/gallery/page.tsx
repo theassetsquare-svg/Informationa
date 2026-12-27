@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { getVenueImage } from '@/lib/venue-images';
 import { SITE_URL, SITE_NAME, getAllVenues } from '@/lib/venues';
 import FeaturePageEngagement from '@/components/FeaturePageEngagement';
 
 export const metadata: Metadata = {
-  title: '현장 분위기 사진 아카이브 — 가기 전에 미리보기',
-  description: '전국 밤 문화 업소의 내부 컷과 외관 사진을 모아둔 아카이브. 방문 전 분위기를 눈으로 확인하자.',
+  title: '이름만 들어 본 가게, 카드 열두 장으로 동네 맞춰 보기',
+  description: '가게 이름은 들어 봤는데 어느 동네인지 헷갈릴 때가 있다. 열두 곳의 이름과 종류, 동네를 카드로 늘어놓았다. 카드를 누르면 주소와 여는 시각, 가까운 역이 나온다. 일행에게 보여 주며 어디로 갈지 고르기 좋다.',
   alternates: { canonical: SITE_URL + '/gallery/' },
   openGraph: {
-    title: '현장 분위기 사진 아카이브 — 가기 전에 미리보기',
-    description: '전국 밤 문화 업소의 내부 컷과 외관 사진 아카이브.',
+    title: '이름만 들어 본 가게, 카드 열두 장으로 동네 맞춰 보기',
+    description: '가게 이름은 들어 봤는데 어느 동네인지 헷갈릴 때가 있다. 열두 곳의 이름과 종류, 동네를 카드로 늘어놓았다. 카드를 누르면 주소와 여는 시각, 가까운 역이 나온다. 일행에게 보여 주며 어디로 갈지 고르기 좋다.',
     url: SITE_URL + '/gallery/',
     siteName: SITE_NAME,
     locale: 'ko_KR',
@@ -35,16 +36,6 @@ const CAT_LABELS: Record<string, string> = {
   hoppa: '호빠',
 };
 
-/* 해시 기반으로 높이를 결정하여 masonry 효과 */
-function hashHeight(slug: string): number {
-  let h = 0;
-  for (let i = 0; i < slug.length; i++) {
-    h = ((h << 5) - h + slug.charCodeAt(i)) | 0;
-  }
-  const heights = [220, 260, 300, 240, 280];
-  return heights[Math.abs(h) % heights.length];
-}
-
 /* 해시 기반 결정적 셔플로 12개 선택 */
 function selectShowcaseVenues(allVenues: ReturnType<typeof getAllVenues>) {
   const seed = 42;
@@ -53,7 +44,7 @@ function selectShowcaseVenues(allVenues: ReturnType<typeof getAllVenues>) {
     score: Math.abs(((seed * 2654435761 + i * 2246822519) | 0)) % 100000,
   }));
   indexed.sort((a, b) => a.score - b.score);
-  return indexed.slice(0, 6).map((x) => x.venue);
+  return indexed.slice(0, 12).map((x) => x.venue);
 }
 
 export default function GalleryPage() {
@@ -66,16 +57,16 @@ export default function GalleryPage() {
         <div className="container">
           <div className="breadcrumb">
             <a href="/" target="_blank" rel="noopener noreferrer">홈</a>
-            <span>&rsaquo;</span> 갤러리
+            <span>&rsaquo;</span> 이름 카드
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <h1 style={{ marginBottom: '0.5rem' }}>갤러리</h1>
+          <h1 style={{ marginBottom: '0.5rem' }}>이름만 들어 본 가게, 동네 맞춰 보기</h1>
           <p style={{ color: 'var(--text-sub)', marginBottom: '2rem', maxWidth: '600px' }}>
-            전국 밤문화 현장의 스냅을 모아둘 예정이다. 현재 수집 중이며, 곧 업데이트된다.
+            열두 곳의 이름과 동네를 카드로 늘어놓았다. 누르면 주소와 여는 시각이 나온다.
           </p>
 
           {/* 대표 12곳 그리드 */}
@@ -87,7 +78,6 @@ export default function GalleryPage() {
             }}
           >
             {venues.map((venue) => {
-              const height = hashHeight(venue.slug);
               const color = CAT_COLORS[venue.cat_slug] || '#8B5CF6';
 
               return (
@@ -106,32 +96,8 @@ export default function GalleryPage() {
                     transition: 'box-shadow 0.2s, transform 0.2s',
                   }}
                 >
-                  {/* 플레이스홀더 영역 */}
-                  <div
-                    style={{
-                      height: `${height}px`,
-                      background: `linear-gradient(135deg, ${color}10, ${color}20)`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '50%',
-                        background: `${color}20`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '1.2rem',
-                        color: color,
-                      }}
-                    >
-                      &#9935;
-                    </div>
-                  </div>
+                  <img src={getVenueImage(venue.cat_slug, venue.slug)} alt={venue.name} width={260} height={260} loading="lazy"
+                    style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', background: `${color}20` }} />
 
                   {/* 하단 정보: 업소명 + 카테고리 */}
                   <div style={{ padding: '0.875rem 1rem' }}>
@@ -173,10 +139,10 @@ export default function GalleryPage() {
             }}
           >
             <p style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem', color: 'var(--text)' }}>
-              현장 컷을 공유해주세요
+              적힌 것과 다른 점을 보았다면
             </p>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-sub)', marginBottom: '1rem' }}>
-              방문 시 촬영한 컷을 커뮤니티에서 공유하면 갤러리에 반영됩니다.
+              가게 이름과 무엇이 다른지 커뮤니티에 한 줄 남겨 주세요.
             </p>
             <a
               href="/community/"
@@ -193,7 +159,7 @@ export default function GalleryPage() {
                 textDecoration: 'none',
               }}
             >
-              제보는 커뮤니티에서
+              커뮤니티 보기
             </a>
           </div>
         </div>

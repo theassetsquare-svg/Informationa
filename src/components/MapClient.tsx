@@ -30,11 +30,12 @@ interface RegionStat {
 function getRegionStats(venues: Venue[]): RegionStat[] {
   const map: Record<string, number> = {};
   for (const v of venues) {
-    map[v.region] = (map[v.region] || 0) + 1;
+    const r = v.region.replace(/^(서울|부산)(?=.)/, '');
+    map[r] = (map[r] || 0) + 1;
   }
   return Object.entries(map)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
+    .slice(0, 8)
     .map(([region, count]) => ({ region, count }));
 }
 
@@ -59,46 +60,6 @@ export default function MapClient() {
 
   return (
     <div>
-      {/* 지도 플레이스홀더 */}
-      <div
-        style={{
-          width: '100%',
-          height: '400px',
-          background: '#FFFFFF',
-          borderRadius: '16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: '2rem',
-          border: '1px solid var(--border)',
-        }}
-      >
-        <div style={{ textAlign: 'center' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '50%',
-              background: 'var(--purple)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 0.75rem',
-              color: '#FFF',
-              fontSize: '1.5rem',
-            }}
-          >
-            &#9906;
-          </div>
-          <p style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '0.25rem' }}>
-            카카오맵 연동 준비 중
-          </p>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            지도 API 연결 후 전국 업소 위치를 표시합니다
-          </p>
-        </div>
-      </div>
-
       {/* 업소 수 */}
       <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
         총 <strong style={{ color: 'var(--purple)' }}>{allVenues.length}</strong>곳

@@ -4,12 +4,12 @@ import RoulettePageClient from '../../components/RoulettePageClient';
 import FeaturePageEngagement from '../../components/FeaturePageEngagement';
 
 export const metadata: Metadata = {
-  title: '오늘 밤 행선지 룰렛 — 선택 장애 해결사',
-  description: '어디 갈지 못 정하겠으면 돌려라. 버튼 한 번으로 오늘 밤 행선지를 운명에 맡긴다.',
+  title: '삼십 분째 못 정했다면, 오늘 갈 곳 하나 뽑아 주는 룰렛',
+  description: '어디로 갈지 말만 길어질 때 단추를 누르면 111곳 가운데 한 곳이 나온다. 클럽만, 나이트만처럼 종류를 정해 놓고 돌릴 수도 있다. 나온 곳이 마음에 안 들면 다시 돌리면 된다. 대신 여는 날인지는 꼭 확인하고 나서자.',
   alternates: { canonical: SITE_URL + '/roulette/' },
   openGraph: {
-    title: '오늘 밤 행선지 룰렛 — 선택 장애 해결사',
-    description: '어디 갈지 못 정하겠으면 돌려라. 운명이 정해준다.',
+    title: '삼십 분째 못 정했다면, 오늘 갈 곳 하나 뽑아 주는 룰렛',
+    description: '어디로 갈지 말만 길어질 때 단추를 누르면 111곳 가운데 한 곳이 나온다. 클럽만, 나이트만처럼 종류를 정해 놓고 돌릴 수도 있다. 나온 곳이 마음에 안 들면 다시 돌리면 된다. 대신 여는 날인지는 꼭 확인하고 나서자.',
     url: SITE_URL + '/roulette/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
     images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }],
   },
@@ -29,9 +29,9 @@ export default function RoulettePage() {
 
       <section style={{ padding: '2rem 0 3rem' }}>
         <div className="container narrow">
-          <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>오늘 갈 곳 룰렛</h1>
+          <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>못 정하겠다면, 한 곳 뽑기</h1>
           <p style={{ textAlign: 'center', color: 'var(--text-sub)', marginBottom: '2.5rem' }}>
-            어디 갈지 고민된다면 운명에 맡겨보자. 버튼 하나로 오늘의 행선지가 정해진다.
+            단추를 누르면 한 곳이 나온다. 마음에 안 들면 다시 돌리면 된다.
           </p>
           <RoulettePageClient />
         </div>
@@ -43,9 +43,9 @@ export default function RoulettePage() {
           <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>이렇게 활용하자</h2>
           <div style={{ display: 'grid', gap: '1rem' }}>
             {[
-              { title: '우유부단한 밤', desc: '어디 갈지 30분째 고민 중이라면, 그냥 돌려라. 운명이 정해준다.' },
-              { title: '새로운 도전', desc: '매번 같은 곳만 갔다면, 룰렛으로 새로운 곳을 발견해보자.' },
-              { title: '친구와 내기', desc: '다 같이 돌려서 나온 곳으로 가기. 의외의 재미가 있다.' },
+              { title: '우유부단한 밤', desc: '말만 길어질 때 한 번 돌려 보자. 나온 곳이 싫다면 그때 진짜 가고 싶은 곳이 떠오른다.' },
+              { title: '새로운 도전', desc: '늘 가던 동네를 벗어나 보고 싶을 때, 종류만 정하고 돌린다.' },
+              { title: '친구와 내기', desc: '한 사람씩 돌려 보고 가장 가까운 곳으로 정한다.' },
             ].map(item => (
               <div key={item.title} style={{
                 padding: '1.25rem', background: 'var(--bg-card)',
