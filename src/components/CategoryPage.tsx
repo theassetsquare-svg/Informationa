@@ -55,22 +55,6 @@ export default function CategoryPage({ heading, intro, body, guide, timeslots, v
           </ul>
         </div>
 
-        {/* ④ [E] 인기 시간대 */}
-        <div className="narrow" style={{ marginTop: '2rem' }}>
-          <h2>인기 요일·시간대</h2>
-          <div style={{ display: 'grid', gap: '0.75rem', marginTop: '1rem' }}>
-            {timeslots.map(t => (
-              <div key={t.time} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span style={{ minWidth: '110px', fontSize: '0.9rem', fontWeight: 600 }}>{t.time}</span>
-                <div style={{ flex: 1, background: '#E5E7EB', borderRadius: '4px', height: '8px' }}>
-                  <div style={{ width: t.bar, background: accent, height: '100%', borderRadius: '4px' }} />
-                </div>
-                <span style={{ fontSize: '0.8rem', color: '#444444', minWidth: '40px' }}>{t.level}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* ⑤ 놀쿨 CTA */}
         <div style={{ marginTop: '2.5rem' }}>
           <div style={{ background: 'linear-gradient(135deg, #EEF2FF, #E0E7FF)', border: '2px solid rgba(79,70,229,0.3)', borderRadius: '16px', padding: '2rem 1.5rem', textAlign: 'center' }}>

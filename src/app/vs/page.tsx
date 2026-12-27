@@ -4,12 +4,12 @@ import VsPageClient from '../../components/VsPageClient';
 import FeaturePageEngagement from '../../components/FeaturePageEngagement';
 
 export const metadata: Metadata = {
-  title: '업소 대결 투표 — 두 곳 중 어디가 더 나을까',
-  description: '매주 새 대진표로 두 업소를 나란히 비교. 투표하고 다른 사람들의 선택 통계를 확인한다.',
+  title: '둘 중 하나만 간다면? 나란히 놓고 고르는 두 곳',
+  description: '클럽 대 라운지, 나이트 대 호빠, 룸 대 요정. 두 곳을 나란히 놓고 마음이 가는 쪽을 누르면 오늘 갈 곳이 좁혀진다.',
   alternates: { canonical: SITE_URL + '/vs/' },
   openGraph: {
-    title: '업소 대결 투표 — 두 곳 중 어디가 더 나을까',
-    description: '매주 새 대진표로 두 업소를 나란히 비교 투표.',
+    title: '둘 중 하나만 간다면? 나란히 놓고 고르는 두 곳',
+    description: '두 곳을 나란히 놓고 마음이 가는 쪽을 누르면 오늘 갈 곳이 좁혀진다.',
     url: SITE_URL + '/vs/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
     images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }],
   },
@@ -31,7 +31,7 @@ export default function VsPage() {
         <div className="container narrow">
           <h1 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>업소 대결</h1>
           <p style={{ textAlign: 'center', color: 'var(--text-sub)', marginBottom: '2.5rem' }}>
-            어디가 더 나을까? 투표하고 다른 사람들의 선택을 확인하자.
+            어디가 더 나을까? 마음이 가는 쪽을 눌러 보자.
           </p>
 
           <h2 style={{ marginBottom: '1.5rem' }}>이번주 대결</h2>

@@ -9,7 +9,7 @@
 import { useMemo } from 'react';
 import {
   SlotMachine, DailyStreak, EndlessRecommend, MoodMatch,
-  WeeklyHot, BingeChain, VenueQuizGame, LiveActivityFeed,
+  WeeklyHot, BingeChain, VenueQuizGame,
   ExploreProgress, TikTokFeed, AutoPlayCountdown, DailyFortune,
   StoryMode, JackpotHunt,
 } from './AddictionEngine';
@@ -89,10 +89,6 @@ export default function FeaturePageEngagement({ venues }: { venues: any[] }) {
 
       <section className="section" style={{ background: '#F7F7F8' }}>
         <div className="container"><AutoPlayCountdown venues={v} /></div>
-      </section>
-
-      <section className="section">
-        <div className="container"><LiveActivityFeed /></div>
       </section>
 
       <section className="section" style={{ background: '#F7F7F8' }}>

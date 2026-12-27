@@ -7,7 +7,7 @@ const MAIN_URL = 'https://ilsanroom.pages.dev';
 export function MidContentHook() {
   return (
     <div className="hooking-mid">
-      <p style={{ fontSize: '0.9rem', color: '#666666', marginBottom: '0.5rem' }}>전체 리뷰 93개 + 실시간 순위</p>
+      <p style={{ fontSize: '0.9rem', color: '#666666', marginBottom: '0.5rem' }}>가게 정보와 지역별 안내</p>
       <p>나머지 정보는 고급 가이드에서 확인하세요</p>
       <a href={MAIN_URL} target="_blank" rel="noopener noreferrer">고급 가이드 보기 →</a>
     </div>

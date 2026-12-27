@@ -11,7 +11,7 @@
 - 요정 (1곳): https://hh.nolcool.com/yojeongs/
 - 호빠 (15곳): https://hh.nolcool.com/hoppas/
 - 퀴즈: https://hh.nolcool.com/quiz/
-- 랭킹: https://hh.nolcool.com/ranking/
+- 종류별로 먼저 볼 곳: https://hh.nolcool.com/ranking/
 - VS 대결: https://hh.nolcool.com/vs/
 - 룰렛: https://hh.nolcool.com/roulette/
 - 지도: https://hh.nolcool.com/map/

@@ -398,31 +398,6 @@ export function JourneyTimer() {
   );
 }
 
-/* ═══ [8] FOMO 카운터 — "지금 N명이 보고 있습니다" ═══ */
-export function FOMOCounter() {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    // 시간대별 시뮬레이션 (실제 데이터 없으므로)
-    const hour = new Date().getHours();
-    const base = hour >= 20 || hour < 4 ? 180 + Math.floor(Math.random() * 150) : 40 + Math.floor(Math.random() * 80);
-    setCount(base);
-    const interval = setInterval(() => {
-      setCount(c => c + Math.floor(Math.random() * 7) - 3); // ±3 변동
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  if (count <= 0) return null;
-  return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.35rem 0.75rem',
-      background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '20px', fontSize: '0.8rem', color: '#991B1B', fontWeight: 700 }}>
-      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#991B1B', animation: 'blink 1.5s infinite' }} />
-      지금 {count}명 탐색 중
-      <style dangerouslySetInnerHTML={{ __html: '@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}' }} />
-    </div>
-  );
-}
-
 /* ═══ [9] 블러 잠금 — 콘텐츠 끊기 → "더 보기" 클릭 유도 ═══ */
 export function BlurReveal({ children, label = '전체 내용 보기' }: { children: React.ReactNode; label?: string }) {
   const [revealed, setRevealed] = useState(false);
@@ -851,12 +826,11 @@ export function WeeklyHot({ venues }: { venues: any[] }) {
   const week = Math.floor(Date.now() / (7 * 86400000));
   const seed = week * 31;
   const top3 = [0, 1, 2].map(i => venues[(seed + i * 13) % venues.length]);
-  const changes = ['+2', 'NEW', '-1'];
 
   return (
     <div style={{ padding: '1.5rem', background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: '20px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-        <h3 style={{ margin: 0, color: '#111111' }}>이번주 급상승</h3>
+        <h3 style={{ margin: 0, color: '#111111' }}>이번 주에 골라 본 세 곳</h3>
         <span style={{ fontSize: '0.7rem', color: '#999', background: '#F7F7F8', padding: '0.2rem 0.5rem', borderRadius: '8px' }}>매주 갱신</span>
       </div>
       {top3.map((v, i) => (
@@ -867,9 +841,6 @@ export function WeeklyHot({ venues }: { venues: any[] }) {
             <p style={{ fontWeight: 600, fontSize: '0.95rem', color: '#111111', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v.name}</p>
             <p style={{ fontSize: '0.8rem', color: '#666666' }}>{v.card_hook}</p>
           </div>
-          <span style={{ fontSize: '0.7rem', fontWeight: 700, color: changes[i] === 'NEW' ? '#DC2626' : changes[i].startsWith('+') ? '#16A34A' : '#EF4444', flexShrink: 0 }}>
-            {changes[i] === 'NEW' ? '🔥 NEW' : changes[i].startsWith('+') ? `▲${changes[i]}` : `▼${changes[i].slice(1)}`}
-          </span>
         </a>
       ))}
     </div>
@@ -1051,32 +1022,6 @@ export function MegaSlot({ venues }: { venues: any[] }) {
         {spinning ? '돌아가는 중...' : spins === 0 ? '첫 번째 도전! 🎰' : '한 번 더! 🎰'}
       </button>
       {jackpot && <p style={{ marginTop: '0.75rem', fontSize: '0.85rem', fontWeight: 700, color: '#DC2626' }}>🎉 3곳 모두 같은 카테고리!</p>}
-    </div>
-  );
-}
-
-/* ═══ [23] 실시간 활동 피드 — FOMO 극대화 ═══ */
-export function LiveActivityFeed() {
-  const [activities, setActivities] = useState<string[]>([]);
-  const names = ['김**','이**','박**','최**','정**','강**','조**','윤**'];
-  const actions = ['수원찬스돔나이트 상세를 봤습니다','일산룸에 전화했습니다','강남청담클럽 레이스를 찜했습니다','부산연산동물나이트에 후기를 남겼습니다','밤문화 MBTI 테스트를 완료했습니다','일산명월관요정 상세를 확인했습니다','오늘의 룰렛을 돌렸습니다','강남호빠 로얄 상세를 봤습니다'];
-  useEffect(() => {
-    const add = () => {
-      const name = names[Math.floor(Math.random() * names.length)];
-      const action = actions[Math.floor(Math.random() * actions.length)];
-      const time = Math.floor(Math.random() * 30) + 1;
-      setActivities(prev => [`${name}님이 ${time}초 전 ${action}`, ...prev].slice(0, 5));
-    };
-    add(); const interval = setInterval(add, 4000 + Math.random() * 3000); return () => clearInterval(interval);
-  }, []);
-  return (
-    <div style={{ padding: '1rem', background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: '16px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22C55E', animation: 'pulse 2s infinite' }} />
-        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#111' }}>실시간 활동</span>
-      </div>
-      {activities.map((a, i) => (<p key={i+a} style={{ fontSize: '0.8rem', color: i === 0 ? '#111' : '#999', padding: '0.3rem 0', borderBottom: i < activities.length - 1 ? '1px solid #F5F5F5' : 'none', opacity: 1 - i * 0.15 }}>{a}</p>))}
-      <style dangerouslySetInnerHTML={{ __html: '@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}' }} />
     </div>
   );
 }

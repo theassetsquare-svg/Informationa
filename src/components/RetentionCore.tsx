@@ -141,7 +141,7 @@ function TabVisibilityPulse() {
 
     const pulseMessages = [
       '🔥 새로운 추천이 도착했어요!',
-      '👀 인기 급상승 중...',
+      '👀 보던 쪽이 열려 있어요',
       '🎰 보상이 기다리고 있어요!',
       '💎 숨겨진 정보 발견!',
     ];
@@ -206,7 +206,7 @@ function BackButtonTrap() {
     { name: '퀴즈로 취향 찾기', url: '/quiz/' },
     { name: '오늘의 룰렛 돌리기', url: '/roulette/' },
     { name: 'VS 대결 해보기', url: '/vs/' },
-    { name: '랭킹 확인하기', url: '/ranking/' },
+    { name: '먼저 볼 다섯 곳', url: '/ranking/' },
   ];
   const suggestion = pages[Math.floor(Math.random() * pages.length)];
 
@@ -614,7 +614,7 @@ function ContentDripReveal() {
   useEffect(() => {
     const gates = [
       { sec: 30, msg: '추천 알고리즘 활성화!' },
-      { sec: 90, msg: '인기 트렌드 해금!' },
+      { sec: 90, msg: '다음 추천 해금!' },
       { sec: 180, msg: '핵심 추천 해금!' },
       { sec: 360, msg: '시크릿 콘텐츠 해금!' },
     ];
@@ -782,7 +782,7 @@ function EndlessLoopTrigger() {
     { name: '퀴즈', url: '/quiz/', desc: '취향 테스트 해보세요' },
     { name: 'VS 대결', url: '/vs/', desc: '어디가 더 좋을까?' },
     { name: '룰렛', url: '/roulette/', desc: '운명의 장소, 돌려보자' },
-    { name: '랭킹', url: '/ranking/', desc: '인기 순위 확인' },
+    { name: '먼저 볼 곳', url: '/ranking/', desc: '종류별 다섯 곳' },
     { name: '갤러리', url: '/gallery/', desc: '분위기 미리보기' },
     { name: '매거진', url: '/magazine/', desc: '읽을거리' },
   ];

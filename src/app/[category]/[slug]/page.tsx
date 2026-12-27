@@ -9,7 +9,7 @@ import { getRepLink, getTopRepLink } from '../../../lib/rep-links';
 import VenueCard from '../../../components/VenueCard';
 import StickyPhoneBar from '../../../components/StickyPhoneBar';
 import StickyHighlight from '../../../components/StickyHighlight';
-import { ViewCounter, SecretReveal, VsVote, DailyFortune, InfiniteRecommend, SwipeGallery, BeforeAfter, TimeAttack, ReviewHighlight, MiniMap } from '../../../components/EngagementSuite';
+import { SecretReveal, VsVote, DailyFortune, InfiniteRecommend, SwipeGallery, BeforeAfter, MiniMap } from '../../../components/EngagementSuite';
 
 /* 2026-12-13 답십리·안산·청주 가게 쪽 3곳 삭제(대표님 12-11 「전부 삭제」) — venues.json 에서 뺀 자리(옛 순번 9 · 35 · 42)를 비워 두고 셈해
    다른 가게의 글 씨앗(vIdx)이 밀리지 않게 한다(지운 쪽 말고는 글이 그대로). */
@@ -241,9 +241,8 @@ export default function VenueDetailPage({ params }: Props) {
     gc.tips.forEach(t => _tp.push(t));
   }
   faqItems.forEach(f => { _tp.push(f.q); _tp.push(typeof f.a === 'string' ? f.a : ''); });
-  gc.timeSlots.forEach(t => _tp.push(`${t.time} ${t.level}`));
   _tp.push(venue.name); // comparison table header
-  _tp.push('기본 정보', '자주 묻는 질문', '인기 시간대', '이 곳 vs 비슷한 곳', '사진 갤러리', '다음에 읽을 글');
+  _tp.push('기본 정보', '자주 묻는 질문', '이 곳 vs 비슷한 곳', '사진 갤러리', '다음에 읽을 글');
   if (venue.address) _tp.push(venue.address);
   if (venue.station) _tp.push(venue.station);
   const _bt = _tp.join(' ');
@@ -430,14 +429,11 @@ export default function VenueDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 읽는 시간 + 오늘 N명 카운터 + Time Attack */}
+      {/* 읽는 시간 */}
       <div className="container narrow">
         <div style={{ textAlign: 'center', padding: '0.5rem', fontSize: '0.85rem', color: '#666', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem' }}>
           <span style={{ fontSize: '1rem' }}>⏱</span> 읽는 시간: {Math.max(3, Math.round(_bl / 500))}분
         </div>
-        {/* 광고 칸이 있는 쪽 — 방문자 수·문의 수(지어낸 숫자) 칸을 싣지 않는다 */}
-        {!ad && <ViewCounter slug={venue.slug} />}
-        {hasPhone && !ad && <TimeAttack slug={venue.slug} />}
       </div>
 
       {/* ═══ 본문 — venue-content 있으면 고유 콘텐츠, 없으면 생성 콘텐츠 ═══ */}
@@ -681,24 +677,6 @@ export default function VenueDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 인기 시간대 — 광고 칸이 있는 쪽에는 싣지 않는다(확인 안 된 붐빔 지표) */}
-      {!ad && <section className="detail-section" style={{ background: '#F7F7F8', padding: '2rem 0' }}>
-        <div className="container narrow">
-          <h2>{h2Count >= 3 ? venue.name + ' ' : ''}인기 시간대</h2>
-          <div style={{ display: 'grid', gap: '0.75rem' }}>
-            {gc.timeSlots.map(t => (
-              <div key={t.time} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <span style={{ minWidth: '80px', fontSize: '0.9rem', fontWeight: 600, color: '#111' }}>{t.time}</span>
-                <div style={{ flex: 1, background: '#E5E7EB', borderRadius: '4px', height: '8px', overflow: 'hidden' }}>
-                  <div style={{ width: t.bar, background: '#4F46E5', height: '100%', borderRadius: '4px' }} />
-                </div>
-                <span style={{ fontSize: '0.8rem', color: '#555', minWidth: '40px' }}>{t.level}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>}
-
       {/* 찾아가는 길 (MiniMap) */}
       {(venue.address || venue.station) && (
         <section className="detail-section">
@@ -763,12 +741,6 @@ export default function VenueDetailPage({ params }: Props) {
       </section>
       )}
 
-      {/* 직접 가본 손님의 한마디 — 광고 칸이 있는 쪽에는 싣지 않는다(지어낸 인용) */}
-      {!ad && <section className="detail-section">
-        <div className="container narrow">
-          <ReviewHighlight name={venue.name} catSlug={venue.cat_slug} />
-        </div>
-      </section>}
 
       {/* VS 투표 — 광고 칸이 있는 쪽에는 싣지 않는다(지어낸 투표 %) */}
       {!ad && related.length >= 2 && (
@@ -804,7 +776,7 @@ export default function VenueDetailPage({ params }: Props) {
         <section className="related-section">
           <div className="container">
             <h2>다음에 읽을 글</h2>
-            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>이 글을 읽은 사람이 많이 본 곳</p>
+            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>같은 종류에서 함께 볼 곳</p>
             <div className="venue-grid">
               {related.map(v => adHideThumbs.includes(v.slug)
                 ? <VenueCard key={v.slug} venue={v} hideThumb />

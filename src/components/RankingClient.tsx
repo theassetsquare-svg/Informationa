@@ -13,12 +13,6 @@ const CATEGORY_TABS = [
   { slug: 'hoppa', label: '호빠' },
 ];
 
-const PERIOD_TABS = [
-  { key: 'daily', label: '일간' },
-  { key: 'weekly', label: '주간' },
-  { key: 'monthly', label: '월간' },
-];
-
 function getRankColor(rank: number): string {
   if (rank === 1) return '#D4A017';
   if (rank === 2) return '#A0A0A0';
@@ -29,7 +23,6 @@ function getRankColor(rank: number): string {
 export default function RankingClient() {
   const allVenues = useMemo(() => getAllVenues(), []);
   const [activeCat, setActiveCat] = useState('all');
-  const [activePeriod, setActivePeriod] = useState('daily');
 
   const ranked = useMemo(() => {
     let list = activeCat === 'all' ? allVenues : allVenues.filter((v) => v.cat_slug === activeCat);
@@ -45,30 +38,6 @@ export default function RankingClient() {
             key={tab.slug}
             className={`filter-btn${activeCat === tab.slug ? ' active' : ''}`}
             onClick={() => setActiveCat(tab.slug)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* 기간 탭 */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem' }}>
-        {PERIOD_TABS.map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActivePeriod(tab.key)}
-            style={{
-              background: activePeriod === tab.key ? 'var(--purple)' : 'transparent',
-              color: activePeriod === tab.key ? '#FFF' : 'var(--text-muted)',
-              border: `1px solid ${activePeriod === tab.key ? 'var(--purple)' : 'var(--border)'}`,
-              padding: '0.35rem 0.9rem',
-              borderRadius: '8px',
-              fontSize: '0.8rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-              fontFamily: 'var(--font-sans)',
-            }}
           >
             {tab.label}
           </button>
