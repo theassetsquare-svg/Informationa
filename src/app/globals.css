@@ -101,7 +101,7 @@ img { max-width: 100%; height: auto; display: block; }
   top: 0;
   z-index: 200;
 }
-.top-banner a {
+.top-banner a, .top-banner span {
   color: #FFFFFF;
   font-weight: 700;
   font-size: 0.95rem;
