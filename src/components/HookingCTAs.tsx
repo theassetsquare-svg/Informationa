@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-const MAIN_URL = 'https://ilsanroom.pages.dev';
+const MAIN_URL = 'https://nolcool.com/';
 
 export function MidContentHook() {
   return (

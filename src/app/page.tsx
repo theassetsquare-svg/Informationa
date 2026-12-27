@@ -24,12 +24,12 @@ const top5 = allVenues.filter(v => {
 }).slice(0, 5);
 
 export const metadata: Metadata = {
-  title: '놀쿨 — 전국 밤문화 114곳, 가기 전에 반드시 읽어라',
-  description: '나이트·클럽·라운지·룸·요정·호빠 114곳을 직접 돌며 현장 정리했다. 분위기·가격대·복장 규정·시간대별 꿀팁까지 한 페이지에 전부 담았다. 출발 전 필독.',
+  title: '오늘 밤 어디로 갈까, 주소와 여는 시각부터 보는 111곳',
+  description: '나이트, 클럽, 라운지, 룸, 요정, 호빠 111곳을 동네별로 모았다. 주소와 여는 시각이 확인된 곳은 그대로 적고, 확인되지 않은 곳은 그렇다고 적었다.',
   alternates: { canonical: SITE_URL + '/' },
   openGraph: {
-    title: '놀쿨 — 전국 밤문화 114곳, 가기 전에 반드시 읽어라',
-    description: '나이트·클럽·라운지·룸·요정·호빠 114곳 현장 정리. 분위기·가격·복장·시간대 꿀팁 한 페이지 집약. 출발 전 필독.',
+    title: '오늘 밤 어디로 갈까, 주소와 여는 시각부터 보는 111곳',
+    description: '동네와 여는 시각으로 고르는 111곳. 확인되지 않은 곳은 그렇다고 적었다.',
     url: SITE_URL + '/', siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
     images: [{ url: SITE_URL + '/og/home.png', width: 1200, height: 1200 }],
   },
@@ -41,7 +41,7 @@ export default function HomePage() {
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'WebSite',
     name: SITE_NAME, url: SITE_URL,
-    description: '나이트·클럽·라운지·룸·요정·호빠 114곳을 직접 돌며 현장 정리한 밤문화 가이드.',
+    description: '나이트, 클럽, 라운지, 룸, 요정, 호빠 111곳의 주소와 여는 시각을 동네별로 모은 곳.',
     potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
   };
 
@@ -70,7 +70,7 @@ export default function HomePage() {
             놀쿨 GUIDE
           </p>
           <h1 style={{ fontSize: 'clamp(1.6rem, 5vw, 2.4rem)', marginBottom: '0.5rem', color: '#111', lineHeight: 1.3 }}>
-            전국 나이트·클럽·라운지<br />직접 가본 곳만 담았다
+            전국 나이트·클럽·라운지<br />주소와 시각부터 보자
           </h1>
           <p style={{ color: '#555', marginBottom: '1.25rem', fontSize: '0.95rem' }}>
             전국 {allVenues.length}곳 · {year}년 현장 확인 · 매주 업데이트
@@ -125,11 +125,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ═══ 지금 핫한 곳 TOP5 ═══ */}
+      {/* ═══ 종류마다 한 곳씩 ═══ */}
       <section className="section" style={{ background: '#F7F7F8' }}>
         <div className="container">
-          <h2>지금 핫한 곳</h2>
-          <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>카테고리별 대표 공간</p>
+          <h2>종류마다 한 곳씩</h2>
+          <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>나이트, 클럽, 라운지가 서로 어떻게 다른지 이름을 눌러 견주어 보자</p>
           <div className="venue-grid">
             {top5.map(v => <VenueCard key={v.slug} venue={v} />)}
           </div>
@@ -191,7 +191,7 @@ export default function HomePage() {
               { name: '강남·서초', desc: '대형 플로어와 고급 라운지 밀집 지역. 트렌드의 중심이다.' },
               { name: '압구정·청담', desc: '세련된 분위기. 20~30대 직장인이 주 고객층을 이룬다.' },
               { name: '홍대·이태원', desc: '글로벌 감각의 인디 씬. 장르 폭이 가장 넓다.' },
-              { name: '수유·노원·상봉', desc: '전통 사교 문화의 본거지. 오래된 단골이 많은 곳.' },
+              { name: '수유·노원·상봉', desc: '서울 북쪽과 동쪽에서 모이기 좋은 동네.' },
               { name: '수원·성남·인덕원', desc: '경기권 밤문화 격전지. 서울 접근성이 뛰어나다.' },
               { name: '부산·울산', desc: '연산동·해운대 중심. 서울과는 또 다른 온도를 느낄 수 있다.' },
               { name: '일산·파주', desc: '경기 북부 사교 문화의 거점. 룸과 요정이 강세.' },
@@ -232,7 +232,7 @@ export default function HomePage() {
             {[
               { title: '처음 가는 사람을 위한 완벽 안내서', cat: '나이트', id: 'beginner-night-guide' },
               { title: '클럽 vs 나이트, 뭐가 다른 거야?', cat: '클럽·나이트', id: 'club-vs-night' },
-              { title: '1인 방문해도 괜찮을까? 솔로 방문 솔직 후기', cat: '전체', id: 'solo-visit-review' },
+              { title: '혼자 가도 괜찮을까? 가기 전에 정할 것', cat: '전체', id: 'solo-visit-review' },
             ].map(m => (
               <a key={m.id} href="/magazine/" target="_blank" rel="noopener noreferrer"
                 style={{ display: 'block', padding: '1rem 1.25rem', background: '#FFFFFF',
@@ -261,9 +261,9 @@ export default function HomePage() {
               더 자세한 정보가 필요하다면
             </h2>
             <p style={{ color: '#555', marginBottom: '1.25rem', fontSize: '0.95rem' }}>
-              전국 {allVenues.length}곳의 상세 정보, 실시간 현장 소식까지
+              전국 {allVenues.length}곳의 위치와 여는 시각, 가기 전에 볼 것까지
             </p>
-            <a href="https://ilsanroom.pages.dev" target="_blank" rel="noopener noreferrer"
+            <a href="https://nolcool.com/" target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-block', background: '#4F46E5', color: '#FFFFFF',
                 padding: '0.85rem 2.5rem', borderRadius: '10px', fontWeight: 700,
                 textDecoration: 'none', fontSize: '1rem' }}>

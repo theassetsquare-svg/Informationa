@@ -1,11 +1,11 @@
 # 놀쿨 (NOLCOOL) — 전국 나이트·클럽·라운지·룸·요정·호빠 가이드
 > https://hh.nolcool.com
-> 전국 114곳 밤문화 업소의 현장 기반 가이드
+> 전국 111곳의 위치와 여는 시각, 가기 전에 볼 것
 
 ## 우선 URL
 - 홈: https://hh.nolcool.com/
 - 클럽 (35곳): https://hh.nolcool.com/clubs/
-- 나이트 (58곳): https://hh.nolcool.com/nights/
+- 나이트 (55곳): https://hh.nolcool.com/nights/
 - 라운지 (3곳): https://hh.nolcool.com/lounges/
 - 룸 (2곳): https://hh.nolcool.com/rooms/
 - 요정 (1곳): https://hh.nolcool.com/yojeongs/
@@ -25,7 +25,7 @@
 
 ## FAQ
 Q: 이 사이트는 무엇인가요?
-A: 전국 114곳의 밤문화 업소 정보를 비교할 수 있는 가이드입니다.
+A: 전국 111곳의 밤문화 업소 정보를 비교할 수 있는 가이드입니다.
 
 Q: 만 19세 미만도 이용 가능한가요?
 A: 아닙니다. 만 19세 이상 성인 대상입니다.
@@ -102,7 +102,7 @@ A: 아닙니다. 만 19세 이상 성인 대상입니다.
 - 대전설탕클럽 (대전)
   https://hh.nolcool.com/club/daejeon-seoltang-club/
 
-## 나이트 (58곳)
+## 나이트 (55곳)
 - 청담H2O나이트 (서울청담) — 담당: 펩시맨
   https://hh.nolcool.com/night/cheongdam-h2o-night/
 - 강남줄리아나나이트 (서울강남)
@@ -266,4 +266,4 @@ A: 아닙니다. 만 19세 이상 성인 대상입니다.
 - 광고문의: 카카오톡 besta12
 
 ## 메인 사이트
-- https://ilsanroom.pages.dev/
+- https://nolcool.com/

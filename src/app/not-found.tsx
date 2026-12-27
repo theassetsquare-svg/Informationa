@@ -14,7 +14,7 @@ export default function NotFound() {
           <p style={{ fontSize: '4rem', fontWeight: 800, color: '#6D28D9', marginBottom: '0.5rem' }}>404</p>
           <h1 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>앗, 길을 잃었네!</h1>
           <p style={{ color: '#555', marginBottom: '2rem', fontSize: '1rem' }}>
-            주소가 바뀌었거나 잘못 입력했을 수 있다. 대신 지금 핫한 곳을 보여줄게.
+            주소가 바뀌었거나 잘못 입력했을 수 있다. 대신 아래에서 이름이나 동네로 찾아볼 수 있다.
           </p>
           <SearchBar venues={allVenues} />
         </div>

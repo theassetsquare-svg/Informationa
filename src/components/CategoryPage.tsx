@@ -59,8 +59,8 @@ export default function CategoryPage({ heading, intro, body, guide, timeslots, v
         <div style={{ marginTop: '2.5rem' }}>
           <div style={{ background: 'linear-gradient(135deg, #EEF2FF, #E0E7FF)', border: '2px solid rgba(79,70,229,0.3)', borderRadius: '16px', padding: '2rem 1.5rem', textAlign: 'center' }}>
             <h3 style={{ color: '#4F46E5', fontSize: '1.2rem', marginBottom: '0.5rem' }}>더 자세한 정보가 궁금하다면</h3>
-            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>전국 {venues.length}곳의 상세 정보, 실시간 현장 소식까지</p>
-            <a href="https://ilsanroom.pages.dev" target="_blank" rel="noopener noreferrer"
+            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>전국 {venues.length}곳의 위치와 여는 시각, 가기 전에 볼 것까지</p>
+            <a href="https://nolcool.com/" target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-block', background: '#4F46E5', color: '#FFF', padding: '0.85rem 2.5rem', borderRadius: '10px', fontWeight: 700, textDecoration: 'none', fontSize: '1rem' }}>
               놀쿨에서 확인 →
             </a>

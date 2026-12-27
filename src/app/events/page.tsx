@@ -285,7 +285,7 @@ export default function EventsPage() {
               업소 이벤트를 등록하고 더 많은 방문객을 확보하세요.
             </p>
             <a
-              href="https://ilsanroom.pages.dev"
+              href="https://nolcool.com/"
               target="_blank"
               rel="noopener noreferrer"
               style={{

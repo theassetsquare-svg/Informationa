@@ -760,7 +760,7 @@ export default function VenueDetailPage({ params }: Props) {
       <div className="container narrow">
         <div style={{ background: '#EEF2FF', border: '2px solid #4F46E5', borderRadius: '16px', padding: '1.5rem', textAlign: 'center', margin: '2rem 0' }}>
           <p style={{ fontSize: '1rem', color: '#111', marginBottom: '0.75rem', fontWeight: 600 }}>더 자세한 정보가 궁금하다면</p>
-          <a href="https://ilsanroom.pages.dev" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: '#4F46E5', color: '#FFF', padding: '0.75rem 2rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
+          <a href="https://nolcool.com/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: '#4F46E5', color: '#FFF', padding: '0.75rem 2rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
             놀쿨에서 확인 →
           </a>
         </div>
@@ -771,7 +771,7 @@ export default function VenueDetailPage({ params }: Props) {
         <section className="related-section">
           <div className="container">
             <h2>다음에 읽을 글</h2>
-            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>같은 종류에서 함께 볼 곳</p>
+            <p style={{ color: '#555', marginBottom: '1rem', fontSize: '0.9rem' }}>이어서 볼 만한 곳</p>
             <div className="venue-grid">
               {related.map(v => adHideThumbs.includes(v.slug)
                 ? <VenueCard key={v.slug} venue={v} hideThumb />

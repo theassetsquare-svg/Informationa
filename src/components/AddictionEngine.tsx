@@ -455,53 +455,6 @@ export function ExploreProgress() {
   );
 }
 
-/* ═══ [11] 소셜 증거 토스트 — "방금 OO님이..." ═══ */
-export function SocialProofToast() {
-  const [show, setShow] = useState(false);
-  const [msg, setMsg] = useState('');
-  const names = ['김**','이**','박**','최**','정**','강**','조**','윤**','장**','한**'];
-  const actions = [
-    (n: string) => `${n}님이 강남청담클럽 레이스 페이지를 봤습니다`,
-    (n: string) => `${n}님이 수원찬스돔나이트에 전화했습니다`,
-    (n: string) => `${n}님이 일산룸 상세를 확인했습니다`,
-    (n: string) => `${n}님이 부산연산동물나이트를 저장했습니다`,
-    (n: string) => `${n}님이 호빠 카테고리를 탐색 중입니다`,
-  ];
-
-  const hideTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => {
-    const showToast = () => {
-      const name = names[Math.floor(Math.random() * names.length)];
-      const action = actions[Math.floor(Math.random() * actions.length)];
-      setMsg(action(name));
-      setShow(true);
-      clearTimeout(hideTimer.current);
-      hideTimer.current = setTimeout(() => setShow(false), 4000);
-    };
-    // 첫 표시: 45초 후, 이후 60~120초 랜덤
-    const first = setTimeout(showToast, 45000);
-    const interval = setInterval(showToast, 60000 + Math.random() * 60000);
-    return () => { clearTimeout(first); clearInterval(interval); clearTimeout(hideTimer.current); };
-  }, []);
-
-  if (!show) return null;
-  return (
-    <div style={{
-      position: 'fixed', bottom: '100px', left: '50%', transform: 'translateX(-50%)',
-      maxWidth: '360px', width: 'calc(100% - 2rem)', zIndex: 80,
-      background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: '12px',
-      padding: '0.75rem 1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-      animation: 'slideUp2 0.4s ease-out', fontSize: '0.8rem', color: '#333333',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22C55E', flexShrink: 0 }} />
-        {msg}
-      </div>
-      <style dangerouslySetInnerHTML={{ __html: '@keyframes slideUp2{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}' }} />
-    </div>
-  );
-}
-
 /* ═══ [12] 개인화 추천 — 최근 본 기반 ═══ */
 export function PersonalizedFeed({ venues }: { venues: any[] }) {
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);

@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { SITE_URL, SITE_NAME, getAllVenues } from '@/lib/venues';
 
 export const metadata: Metadata = {
-  title: '나가기 전에 읽는 칼럼 — 초행자부터 단골까지',
-  description: '처음 가는 사람을 위한 입문 안내서, 클럽과 나이트 차이점 분석, 솔로 방문 실전 후기까지. 현장 경험에서 나온 텍스트만 모았다.',
+  title: '나가기 전에 읽는 칼럼 — 처음 가는 날부터 혼자 가는 날까지',
+  description: '처음 가는 사람을 위한 입문 안내서, 클럽과 나이트 차이점 분석, 혼자 갈 때 정할 것까지. 읽어 두면 헤매지 않는 글만 모았다.',
   alternates: { canonical: SITE_URL + '/magazine/' },
   openGraph: {
-    title: '나가기 전에 읽는 칼럼 — 초행자부터 단골까지',
-    description: '처음 가는 사람을 위한 입문 안내서부터 솔로 방문 실전 후기까지.',
+    title: '나가기 전에 읽는 칼럼 — 처음 가는 날부터 혼자 가는 날까지',
+    description: '처음 가는 사람을 위한 입문 안내서부터 혼자 갈 때 정할 것까지.',
     url: SITE_URL + '/magazine/',
     siteName: SITE_NAME,
     locale: 'ko_KR',
@@ -60,12 +60,12 @@ const ARTICLES: Article[] = [
   },
   {
     id: 'solo-visit-review',
-    title: '1인 방문해도 괜찮을까? 솔로 방문 솔직 후기',
+    title: '혼자 가도 괜찮을까? 가기 전에 정할 것',
     readTime: '3분',
     date: '2026-03-03',
     catFilter: 'lounge',
     paragraphs: [
-      '밤문화를 단독으로 즐기는 데에 대한 편견이 존재한다. "왜 혼자서 가?" 라는 시선이 걱정되는 사람이 많다. 하지만 실제로 1인 방문하는 손님은 생각보다 많고, 제대로 즐기는 방법도 분명하다. 직접 경험한 내용을 솔직하게 공유한다.',
+      '밤문화를 단독으로 즐기는 데에 대한 편견이 존재한다. "왜 혼자서 가?" 라는 시선이 걱정되는 사람이 많다. 혼자 가는 날은 자리와 시각, 돌아올 길만 정해 두면 생각보다 편하다. 종류마다 무엇이 다른지 차례로 적었다.',
       '라운지는 단독 방문에 가장 적합한 카테고리다. 바 카운터가 잘 갖춰져 있어서 한 명이 앉아 음료를 즐기는 게 자연스럽다. 볼륨이 낮아 바텐더와 가벼운 대화를 나눌 수도 있고, 조용히 자기만의 시간을 보내기에도 좋다.',
       '클럽도 1인으로 가는 게 불가능하지 않다. 입장은 자유이고, 플로어에서 음악에 맞춰 즐기면 된다. 다만 아무도 모르는 상태에서 서 있는 시간이 불편할 수 있으므로, 바에서 음료를 시키고 분위기를 파악하는 게 좋다.',
       '나이트의 경우 단독 방문은 다소 어색할 수 있다. 테이블 단위 시스템이기 때문에 한 명이 테이블을 잡으면 비용 부담도 크고 시선도 느껴진다. 바 카운터가 갖춰진 나이트라면 가능하지만, 일반적으로는 동행이 함께하는 편이 편하다.',
@@ -95,7 +95,7 @@ export default function MagazinePage() {
         <div className="container">
           <h1 style={{ marginBottom: '0.5rem' }}>매거진</h1>
           <p style={{ color: 'var(--text-sub)', marginBottom: '2.5rem', maxWidth: '600px' }}>
-            밤문화 트렌드와 현장 이야기. 처음 방문하는 사람부터 단골까지 읽어두면 좋은 콘텐츠를 모았다.
+            밤문화 트렌드와 현장 이야기. 처음 가는 날과 혼자 가는 날에 읽어 두면 좋은 글을 모았다.
           </p>
 
           {ARTICLES.map((article, articleIdx) => {

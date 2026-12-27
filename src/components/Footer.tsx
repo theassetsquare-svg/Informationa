@@ -8,8 +8,8 @@ export default function Footer() {
       {/* 놀쿨 메인 사이트 유도 */}
       <div className="hooking-large">
         <h3>더 많은 정보가 궁금하다면</h3>
-        <p>전국 나이트·클럽·라운지·룸·요정·호빠 실시간 정보</p>
-        <a href="https://ilsanroom.pages.dev" target="_blank" rel="noopener noreferrer">
+        <p>전국 나이트·클럽·라운지·룸·요정·호빠 위치와 여는 시각</p>
+        <a href="https://nolcool.com/" target="_blank" rel="noopener noreferrer">
           놀쿨에서 확인 →
         </a>
       </div>

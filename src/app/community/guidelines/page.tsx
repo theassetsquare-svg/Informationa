@@ -56,19 +56,16 @@ export default function GuidelinesPage() {
         </div>
 
         <div style={{ marginTop: '2rem' }}>
-          <h2>레벨 시스템</h2>
+          <h2>다녀온 글에 꼭 적을 것</h2>
           <table className="info-table">
             <tbody>
-              <tr><th>뉴비</th><td>가입 직후. 기본 기능 사용 가능</td></tr>
-              <tr><th>클러버</th><td>활동 100점 이상. 이미지 첨부 가능</td></tr>
-              <tr><th>파티피플</th><td>활동 500점 이상. 파티모집 게시 가능</td></tr>
-              <tr><th>VIP</th><td>활동 2000점 이상. 특별 뱃지</td></tr>
-              <tr><th>레전드</th><td>활동 5000점 이상. 커뮤니티 명예의 전당</td></tr>
+              <tr><th>날짜</th><td>몇 월 무슨 요일이었는지. 평일과 주말은 전혀 다르다</td></tr>
+              <tr><th>시각</th><td>들어간 시각과 나온 시각</td></tr>
+              <tr><th>사람 수</th><td>혼자였는지, 몇 명이었는지</td></tr>
+              <tr><th>관계</th><td>가게와 아는 사이라면 그 사실도 함께 적는다</td></tr>
+              <tr><th>쓰지 않을 것</th><td>다른 손님의 얼굴, 이름, 전화번호</td></tr>
             </tbody>
           </table>
-          <p style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-            포인트: 글 작성 +20, 리뷰 +50, 댓글 +5, 출석 +10
-          </p>
         </div>
       </div>
     </section>
