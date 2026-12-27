@@ -691,36 +691,36 @@ export function DailyFortune({ venues }: { venues: any[] }) {
   const todayVenue = venues[seed % venues.length];
 
   const fortunes = [
-    '오늘 밤 운이 트인다. 첫 번째 자리가 명당.',
-    '금요일 에너지가 충전되는 날. 새로운 곳을 시도해볼 것.',
-    '오래된 단골보다 새 장소가 길하다.',
-    '동행자의 추천을 따르면 좋은 밤이 된다.',
-    '오늘은 바 카운터에 앉아라. 의외의 인연.',
-    '자정이 지나면 분위기가 바뀐다. 끝까지 버텨라.',
-    '이번 주말은 평소와 다른 카테고리를 시도할 때.',
-    '예약이 길함. 워크인은 대기가 길어진다.',
+    '신분증은 사진 말고 실물로 챙기자.',
+    '금요일이라면 한 시간 일찍 만나자. 자리를 고를 수 있다.',
+    '여는 날인지 전화로 먼저 물어보자.',
+    '못 정했다면 일행이 가고 싶은 동네부터 듣자.',
+    '혼자라면 벽을 등지는 가장자리 자리가 편하다.',
+    '막차 시각을 휴대폰 알람으로 맞춰 두자.',
+    '한 잔이라도 마실 거라면 차는 두고 나서자.',
+    '사람 수가 바뀌면 가게에 바로 알리자.',
   ];
   const fortune = fortunes[seed % fortunes.length];
 
   return (
     <div style={{ padding: '1.5rem', background: 'linear-gradient(135deg, #FEF3C7, #FFFBEB)', border: '1px solid #FDE68A', borderRadius: '20px', textAlign: 'center' }}>
-      <p style={{ fontSize: '0.75rem', color: '#92400E', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>오늘의 밤 운세</p>
+      <p style={{ fontSize: '0.75rem', color: '#92400E', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>오늘 나서기 전에 한 가지</p>
       {!revealed ? (
         <button onClick={() => setRevealed(true)} style={{ background: 'linear-gradient(135deg, #F59E0B, #D97706)', color: '#FFF', border: 'none', borderRadius: '50px', padding: '0.875rem 2rem', fontWeight: 700, cursor: 'pointer', fontSize: '1rem', fontFamily: 'var(--font-sans)', minHeight: '48px', boxShadow: '0 4px 16px rgba(217,119,6,0.3)' }}>
-          운세 확인하기 ✨
+          한 가지 보기
         </button>
       ) : (
         <div style={{ animation: 'fadeIn 0.5s' }}>
           <p style={{ fontSize: '1rem', color: '#92400E', fontWeight: 600, marginBottom: '1rem', lineHeight: 1.7 }}>{fortune}</p>
           <div style={{ padding: '1rem', background: '#FFFFFF', borderRadius: '12px', border: '1px solid #FDE68A' }}>
-            <p style={{ fontSize: '0.75rem', color: '#B45309', marginBottom: '0.25rem' }}>오늘의 행운 장소</p>
+            <p style={{ fontSize: '0.75rem', color: '#B45309', marginBottom: '0.25rem' }}>오늘 골라 본 곳</p>
             <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem', color: '#111111' }}>{todayVenue.name}</h3>
             <a href={`/${todayVenue.cat_slug}/${todayVenue.slug}/`} target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-block', background: '#F59E0B', color: '#FFF', padding: '0.5rem 1.5rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>
               확인하기 →
             </a>
           </div>
-          <p style={{ fontSize: '0.75rem', color: '#B45309', marginTop: '0.75rem' }}>내일 다시 확인하세요. 매일 바뀝니다.</p>
+          <p style={{ fontSize: '0.75rem', color: '#B45309', marginTop: '0.75rem' }}>날마다 다른 말이 나옵니다.</p>
         </div>
       )}
     </div>

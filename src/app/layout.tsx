@@ -5,7 +5,6 @@ import BottomNav from '../components/BottomNav';
 import ScrollProgress from '../components/ScrollProgress';
 import ErrorBoundary from '../components/ErrorBoundary';
 import RetentionCore from '../components/RetentionCore';
-import GlobalEngagementBoost from '../components/GlobalEngagementBoost';
 import HideOnAdPath from '../components/HideOnAdPath';
 import './globals.css';
 
@@ -44,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 광고주 쪽에서는 둘러보기 위젯을 띄우지 않는다 — 다른 쪽은 그대로 */}
         <HideOnAdPath>
           <RetentionCore />
-          <GlobalEngagementBoost />
+          {/* 2026-12-27: 글을 가리는 점수 · 보너스 · 잠깐 창을 뺌. 구글 공식 문서(avoid-intrusive-interstitials) 기준 */}
         </HideOnAdPath>
         <BottomNav />
       </body>

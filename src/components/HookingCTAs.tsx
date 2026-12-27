@@ -28,11 +28,11 @@ export function SimilarVenuesHook() {
 export function AIRecommendHook() {
   return (
     <div style={{ background: 'linear-gradient(135deg, #FFFFFF, #F9FAFB)', border: '1px solid #8B5CF6', borderRadius: '16px', padding: '1.5rem', textAlign: 'center', margin: '1.5rem 0' }}>
-      <p style={{ color: '#6D28D9', fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.5rem' }}>AI가 당신에게 맞는 곳을 추천합니다</p>
-      <p style={{ color: '#333333', fontSize: '0.9rem', marginBottom: '1rem' }}>취향, 예산, 위치를 분석해 최적의 밤을 설계합니다</p>
+      <p style={{ color: '#6D28D9', fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.5rem' }}>어디로 갈지 못 정했다면</p>
+      <p style={{ color: '#333333', fontSize: '0.9rem', marginBottom: '1rem' }}>동네와 여는 시간으로 좁혀 보면 금방 정해집니다</p>
       <a href={MAIN_URL} target="_blank" rel="noopener noreferrer" style={{
         display: 'inline-block', background: '#8B5CF6', color: '#FFFFFF', padding: '0.75rem 2rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none',
-      }}>무료 AI 추천 받기 →</a>
+      }}>놀쿨에서 동네별로 보기 →</a>
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function FullCompareHook() {
       <p style={{ color: '#111111', fontSize: '0.95rem', marginBottom: '0.75rem' }}>110곳 전체를 바로 비교하고 싶다면</p>
       <a href={MAIN_URL} target="_blank" rel="noopener noreferrer" style={{
         display: 'inline-block', background: '#8B5CF6', color: '#FFFFFF', padding: '0.6rem 1.5rem', borderRadius: '8px', fontWeight: 700, fontSize: '0.9rem', textDecoration: 'none',
-      }}>전체 비교+랭킹 보기 →</a>
+      }}>놀쿨에서 전체 목록 보기 →</a>
     </div>
   );
 }
