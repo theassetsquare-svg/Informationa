@@ -14,13 +14,14 @@ export function SecretReveal({ name, catSlug }: { name: string; catSlug: string 
     return () => window.removeEventListener('scroll', onScroll);
   }, [show]);
 
+  /* 가게마다 확인하지 못한 시설·서비스 말은 싣지 않는다 — 어디서나 맞는 말만 */
   const secrets: Record<string, string[]> = {
-    club: ['평일 수요일이 가장 여유롭다', '바 카운터 왼쪽이 음향 최적 자리다', '오픈 직후 30분이 입장 가장 빠르다'],
-    night: ['금요일보다 목요일 밤이 분위기가 좋다', '밴드에게 신청곡을 넣을 수 있다', '22시 이전 도착하면 자리 선택권이 넓다'],
-    lounge: ['바텐더에게 취향만 말하면 숨은 메뉴가 나온다', '평일 화요일이 가장 한적하다', '카운터석이 대화하기 가장 좋은 자리다'],
-    room: ['전화 예약 시 VIP룸을 요청할 수 있다', '기념일이면 장식 세팅을 해준다', '평일 저녁이 가장 넉넉하게 쓸 수 있다'],
-    yojeong: ['제철 메뉴를 미리 물어보면 으뜸 코스가 나온다', '국악 공연은 예약 시 별도 요청이 필요하다'],
-    hoppa: ['첫 방문이면 매니저에게 솔직히 말하자', '평일 저녁이 가장 편안하다', '호스트 교체는 자유롭게 요청 가능하다'],
+    club: ['스피커 바로 앞보다 두세 걸음 뒤가 소리도 고르고 귀도 편하다', '사람이 차기 전에 들어가면 안을 한 바퀴 둘러볼 수 있다', '가려는 날에 누가 음악을 트는지 먼저 보면 실망이 적다'],
+    night: ['앉고 싶은 쪽은 들어가서가 아니라 전화로 말하는 편이 빠르다', '이야기를 나눌 날은 이른 저녁, 북적이는 홀을 볼 날은 늦은 밤이 맞다', '늦게 오는 일행에게는 가게 이름보다 주소와 층을 보내자'],
+    lounge: ['무엇을 마실지 모르겠다면 좋아하는 맛을 말하는 것이 가장 쉽다', '둘이라면 바 자리, 넷이 넘으면 테이블이 편하다', '음악이 커지기 전 이른 시각이 이야기하기 좋다'],
+    room: ['인원이 한두 명 늘 수 있다면 그 말까지 미리 해 두자', '계산에 무엇이 들어가는지는 앉기 전에 묻는 것이 맞다', '모시는 분이 돌아갈 차편을 먼저 정해 두면 끝이 매끄럽다'],
+    yojeong: ['못 드시는 음식이 있는지 미리 여쭤보면 상을 차리기 쉽다', '어른을 모시는 날은 도착 시각을 조금 이르게 잡자'],
+    hoppa: ['처음이라면 처음이라고 먼저 말하는 편이 편하다', '친구와 나올 시각과 쓸 돈을 들어가기 전에 정하자', '계산에 무엇이 들어가는지 앉기 전에 물어보자'],
   };
   const pool = secrets[catSlug] || secrets.club;
   let h = 5381;
@@ -30,7 +31,7 @@ export function SecretReveal({ name, catSlug }: { name: string; catSlug: string 
   if (!show) return null;
   return (
     <div style={{ background: 'linear-gradient(135deg, #1E1B4B, #312E81)', borderRadius: '16px', padding: '1.5rem', margin: '2rem 0', textAlign: 'center', animation: 'fadeIn 0.5s ease' }}>
-      <p style={{ color: '#FCD34D', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.5rem', letterSpacing: '0.1em' }}>SECRET</p>
+      <p style={{ color: '#FCD34D', fontSize: '0.8rem', fontWeight: 700, marginBottom: '0.5rem', letterSpacing: '0.1em' }}>끝까지 읽은 분께 한 가지 더</p>
       <p style={{ color: '#E0E7FF', fontSize: '1rem', fontWeight: 600, lineHeight: 1.6 }}>{secret}</p>
     </div>
   );
@@ -63,12 +64,12 @@ export function VsVote({ a, b }: { a: Venue; b: Venue }) {
 export function DailyFortune({ catSlug }: { catSlug: string }) {
   const [revealed, setRevealed] = useState(false);
   const fortunes: Record<string, string[]> = {
-    club: ['오늘 플로어 에너지가 최고조인 날. 자정 넘겨서 가라.', '바 카운터에서 좋은 인연이 기다린다.', 'DJ가 네 취향 저격하는 날이다.'],
-    night: ['오늘은 테이블 앞자리가 행운석이다.', '밴드의 마지막 곡에 기대해도 좋다.', '오랜만에 만난 사람과 좋은 대화가 오갈 날.'],
-    lounge: ['바텐더 추천 칵테일이 정답인 날.', '창가 자리에서 좋은 시간을 보낼 수 있다.', '오늘은 평소 안 마시던 걸 시도해볼 때.'],
-    room: ['넉넉한 사이즈 방을 잡으면 만족도가 올라간다.', '분위기 메이커가 되면 모임이 성공한다.'],
-    yojeong: ['코스 요리의 마지막 디저트가 하이라이트다.', '좌석을 상석으로 안내받을 날.'],
-    hoppa: ['첫인상 좋은 호스트를 만날 확률이 높다.', '오늘은 친구와 함께 가면 더 즐겁다.'],
+    club: ['오늘은 먼저 말을 건네면 웃음이 돌아온다.', '편한 신발이 행운을 부른다.', '한 곡만 더 듣고 싶을 때 일어서는 것이 길하다.'],
+    night: ['오래 연락 못 한 친구에게 전화하기 좋은 날.', '먼저 도착한 사람이 웃는 날.', '오랜만에 만난 사람과 좋은 이야기가 오갈 날.'],
+    lounge: ['평소 안 마시던 것을 시켜 볼 때.', '말을 줄이고 들어 주면 좋은 밤이 된다.', '창가를 바라보다 좋은 생각이 떠오른다.'],
+    room: ['먼저 잔을 채워 주는 사람에게 복이 온다.', '칭찬 한마디가 모임을 살린다.'],
+    yojeong: ['천천히 먹을수록 좋은 말이 나온다.', '어른 말씀에 답이 있는 날.'],
+    hoppa: ['친구와 함께 가면 더 즐거운 날.', '솔직하게 말할수록 편해진다.'],
   };
   const pool = fortunes[catSlug] || fortunes.club;
   const today = new Date().getDate();
@@ -122,7 +123,7 @@ export function InfiniteRecommend({ venues }: { venues: Venue[] }) {
 }
 
 /* ── 스와이프 갤러리 (사진별 한줄 스토리) ── */
-export function SwipeGallery({ images, name, catSlug }: { images: string[]; name: string; catSlug?: string }) {
+export function SwipeGallery({ images, name }: { images: string[]; name: string; catSlug?: string }) {
   const [idx, setIdx] = useState(0);
   const startX = useRef(0);
   const handleStart = (x: number) => { startX.current = x; };
@@ -132,15 +133,6 @@ export function SwipeGallery({ images, name, catSlug }: { images: string[]; name
       setIdx(prev => diff > 0 ? Math.min(prev + 1, images.length - 1) : Math.max(prev - 1, 0));
     }
   };
-  const captions: Record<string, string[]> = {
-    club: ['입구에서부터 에너지가 느껴진다', '메인 플로어, 여기가 핵심이다', 'DJ 부스 앞은 전쟁터다', '바 카운터에서 한잔하는 여유', 'VIP 구역의 시야', '새벽 감성, 조명이 만드는 분위기'],
-    night: ['로비에 들어서면 웨이터가 맞이한다', '무대 위 밴드가 열기를 올린다', '테이블 셋업은 이렇게 된다', '금요일 밤 10시의 풍경', '프라이빗 구역의 분위기', '공연 사이 쉬는 시간의 여유'],
-    lounge: ['바 카운터의 은은한 조명', '시그니처 칵테일이 나오는 순간', '소파석에서 보는 야경', '인테리어 디테일 하나하나', '분위기를 만드는 간접 조명', '혼자 와도 어색하지 않은 공간'],
-    room: ['문 열고 들어가면 이 뷰다', '룸 내부 조명과 음향', '테이블 세팅 모습', '프라이빗한 공간의 매력', '모임 분위기를 살려주는 구조', '깔끔한 마감이 눈에 띈다'],
-    yojeong: ['한정식 코스의 시작', '가야금 연주가 흐르는 공간', '정갈한 상차림의 격', '한복 입은 직원의 안내', '코스 중간의 메인 디쉬', '풍류의 마무리'],
-    hoppa: ['세련된 입구와 로비', '처음이라도 편하게 앉는 자리', '매니저가 분위기를 리드한다', '깔끔한 내부 인테리어', '대화가 자연스럽게 이어진다', '기분 좋게 마무리되는 저녁'],
-  };
-  const cap = captions[catSlug || 'club'] || captions.club;
 
   return (
     <div style={{ margin: '1.5rem 0', position: 'relative', borderRadius: '12px', overflow: 'hidden' }}
@@ -150,10 +142,6 @@ export function SwipeGallery({ images, name, catSlug }: { images: string[]; name
       onMouseUp={e => handleEnd(e.clientX)}
     >
       <img src={images[idx]} alt={`${name} ${idx + 1}`} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', background: '#E5E7EB', userSelect: 'none' }} draggable={false} />
-      {/* 사진 캡션 — 흰 텍스트 + 그림자 */}
-      <div style={{ position: 'absolute', bottom: '28px', left: '12px', right: '12px', color: '#FFF', fontSize: '0.85rem', fontWeight: 600, textShadow: '0 1px 4px rgba(0,0,0,0.7)', lineHeight: 1.4 }}>
-        {cap[idx % cap.length]}
-      </div>
       <div style={{ position: 'absolute', bottom: '8px', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '6px' }}>
         {images.map((_, i) => (
           <button key={i} onClick={() => setIdx(i)} style={{ width: '8px', height: '8px', borderRadius: '50%', border: 'none', background: i === idx ? '#FFF' : 'rgba(255,255,255,0.5)', cursor: 'pointer', padding: 0 }} />
@@ -170,22 +158,22 @@ const BA_STRICT_DROP = ['VIP룸 예약하고 간다', '기념일 세팅을 미�
 export function BeforeAfter({ catSlug, strict }: { catSlug: string; strict?: boolean }) {
   const [tab, setTab] = useState<'before' | 'after'>('before');
   const data: Record<string, { before: string[]; after: string[] }> = {
-    club: { before: ['입구에서 줄 서서 30분 기다린다', '플로어 어디 서야 할지 모른다', '음료 하나 시키는데 10분 걸린다'], after: ['오픈 직후 도착해서 대기 없이 입장', '사운드 베스트 포지션을 알고 있다', '바텐더한테 "평소 거"하면 바로 나온다'] },
-    night: { before: ['테이블 배정을 어디로 받을지 감이 없다', '밴드 타임을 모르고 일찍 간다', '웨이터 호출에 어색하다'], after: ['전화로 미리 원하는 자리 지정한다', '밴드 2세트 시작에 맞춰 도착한다', '담당 웨이터 이름을 부른다'] },
-    lounge: { before: ['메뉴판 보고 아무거나 시킨다', '바 카운터석을 피한다', '1시간 만에 나온다'], after: ['바텐더한테 "기분에 맞는 거"라고 한다', '카운터 왼쪽 끝이 제일 좋은 자리', '3시간이 30분처럼 간다'] },
-    room: { before: ['인원수만 말하고 아무 방이나 간다', '서비스 뭐가 있는지 모른다', '기념일인데 그냥 간다'], after: ['VIP룸 예약하고 간다', '사전에 서비스 구성을 확인한다', '기념일 세팅을 미리 요청한다'] },
-    yojeong: { before: ['코스 구성을 몰라서 당황한다', '복장 캐주얼로 갔다가 눈치 본다', '예약 없이 갔다가 입장 거절'], after: ['제철 메뉴 미리 문의하고 간다', '비즈니스 캐주얼 갖춰 입는다', '최소 3일 전에 예약한다'] },
-    hoppa: { before: ['처음이라 긴장해서 말을 못 한다', '시스템을 몰라서 어색하다', '호스트 교체를 요청 못 한다'], after: ['매니저한테 취향을 정확히 전달한다', '입장부터 퇴장까지 흐름을 안다', '편하게 교체 요청한다'] },
+    club: { before: ['여는 요일을 확인하지 않고 간다', '스피커 바로 앞에 서 있다가 금세 지친다', '큰 가방을 들고 간다'], after: ['여는 날과 시각을 확인하고 간다', '두세 걸음 물러서서 오래 논다', '신분증과 전화기만 챙긴다'] },
+    night: { before: ['이름만 말하고 택시를 탄다', '몇 명인지 정하지 않고 전화한다', '나올 시각을 정하지 않는다'], after: ['도로명 주소를 보여 준다', '인원과 도착 시각을 먼저 말한다', '막차나 차편을 미리 찾아 둔다'] },
+    lounge: { before: ['여는 날인지 모르고 간다', '무엇을 마실지 몰라 망설인다', '테이블만 찾는다'], after: ['쉬는 날을 먼저 확인한다', '좋아하는 맛을 말하고 추천을 받는다', '둘이면 바 자리에 앉는다'] },
+    room: { before: ['인원을 대충 말한다', '계산을 끝날 때 묻는다', '돌아갈 차를 그때 부른다'], after: ['늘어날 수 있는 사람까지 말한다', '무엇이 들어가는지 먼저 묻는다', '차편을 미리 정해 둔다'] },
+    yojeong: { before: ['도착 시각을 말하지 않는다', '못 드시는 음식을 그 자리에서 안다'], after: ['시각과 인원을 미리 말한다', '드시지 못하는 것을 먼저 여쭙는다'] },
+    hoppa: { before: ['긴장해서 말을 못 한다', '계산을 묻기 어려워한다', '나올 시각을 정하지 않는다'], after: ['처음이라고 먼저 말한다', '앉기 전에 계산부터 묻는다', '친구와 나올 시각을 맞춰 둔다'] },
   };
   const d0 = data[catSlug] || data.club;
   const d = strict ? { before: d0.before.filter(x => !BA_STRICT_DROP.includes(x)), after: d0.after.filter(x => !BA_STRICT_DROP.includes(x)) } : d0;
   return (
     <div style={{ background: '#F7F7F8', borderRadius: '16px', padding: '1.25rem', margin: '1.5rem 0' }}>
-      <h3 style={{ fontSize: '1rem', marginBottom: '1rem', textAlign: 'center' }}>첫 방문 vs 단골의 차이</h3>
+      <h3 style={{ fontSize: '1rem', marginBottom: '1rem', textAlign: 'center' }}>그냥 갈 때 vs 알고 갈 때</h3>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1rem' }}>
         {(['before', 'after'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)} style={{ padding: '0.5rem', borderRadius: '8px', border: 'none', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', background: tab === t ? '#4F46E5' : '#E5E7EB', color: tab === t ? '#FFF' : '#666', fontFamily: 'var(--font-sans)', minHeight: '44px' }}>
-            {t === 'before' ? '첫 방문' : '단골'}
+            {t === 'before' ? '그냥 갈 때' : '알고 갈 때'}
           </button>
         ))}
       </div>

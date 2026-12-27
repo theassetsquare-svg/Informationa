@@ -2,6 +2,8 @@
 
 export interface VenueContent {
   slug: string;
+  metaTitle?: string;
+  metaDesc?: string;
   heroTagline: string;
   introHook: string;
   introBullets: string[];

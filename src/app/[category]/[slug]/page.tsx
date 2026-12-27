@@ -154,18 +154,22 @@ export function generateMetadata({ params }: Props): Metadata {
   /* 정리68-3(2026-11-07): dedicated/noindex-paths.json 의 쪽만 noindex, follow — 주소·글·canonical 그대로 · 사이트맵에서도 뺌 */
   const noindex = isNoindexPath(`/${venue.cat_slug}/${venue.slug}/`);
   /* 일산76-2 — 광고 칸에 description 이 있으면 그 쪽만 그 글(접객 낱말만 바꾼 글) */
-  const desc = ad?.description || gc.description;
+  /* 가게 글에 손으로 쓴 제목·설명이 있으면 그 글을 쓴다 */
+  const cSlug = findContentSlug(venue.slug);
+  const own = cSlug ? loadVenueContent(cSlug) : null;
+  const title = own?.metaTitle || gc.title;
+  const desc = own?.metaDesc || ad?.description || gc.description;
   return {
-    title: gc.title,
+    title,
     description: desc,
     alternates: { canonical: url },
     ...(noindex ? { robots: { index: false, follow: true, googleBot: { index: false, follow: true } } } : {}),
     openGraph: {
-      title: gc.title, description: desc, url,
+      title, description: desc, url,
       siteName: SITE_NAME, locale: 'ko_KR', type: 'website',
       images: [ad ? { url: ogImage, width: 1200, height: 1200, alt: adAlt(venue.name, ad) } : { url: gc.ogImage, width: 1200, height: 1200 }],
     },
-    twitter: { card: 'summary_large_image', title: gc.title, description: desc, images: [ogImage] },
+    twitter: { card: 'summary_large_image', title, description: desc, images: [ogImage] },
   };
 }
 
@@ -221,9 +225,6 @@ export default function VenueDetailPage({ params }: Props) {
   const _nRe = new RegExp(_nEsc, 'g');
   const _nLen = venue.name.length;
   const _hJ = (s: string): boolean => { const c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
-  const _eN = _hJ(venue.name) ? '은' : '는';
-  const _iG = _hJ(venue.name) ? '이' : '가';
-  const _eR = _hJ(venue.name) ? '을' : '를';
   const _pn = _hJ(venue.name) ? '이곳' : '여기';
 
   // Collect ALL page text (without H2 name additions)
@@ -262,16 +263,11 @@ export default function VenueDetailPage({ params }: Props) {
   /* strict 쪽(일산76-2)은 보강·희석 글(지어낸 후기·재방문율·확인 안 된 안내)을 싣지 않는다 */
   if (vc && !ad?.strict && (_rc * _nLen) / _rl * 100 < 1.5) {
     const _pool = [
-      `${venue.name}${_eR} 검색해서 여기까지 왔다면, 이미 관심이 있다는 뜻이다. 직접 가보면 검색으로는 알 수 없던 현장 분위기를 체감하게 된다.`,
-      `${venue.name} 방문 전에 전화 한 통 넣는 게 현명하다. 당일 상황이랑 좌석 여부를 바로 확인할 수 있다.`,
-      `솔직히 ${venue.name}${_eN} 호불호가 갈릴 수 있다. 근데 직접 가보기 전에 판단하지 말자. 현장 분위기는 글로 전달하기 어렵다.`,
-      `${venue.name}${_iG} 이 동네에서 이야기가 되는 건 다 이유가 있다. 와본 사람한테 물어보면 안다.`,
-      `${venue.name}${_eN} 한 번 가본 사람이 다시 찾는다. 재방문율이 높다는 건 만족도가 높다는 거다.`,
-      `${venue.name}${_eR} 처음 가는 거라면 주말보다 평일을 추천한다. 여유 있을 때 가야 제대로 즐긴다.`,
-      `${venue.name}에서의 경험은 글로 전하기 어렵다. 분위기, 소리, 조명 — 직접 가봐야 안다.`,
-      `${venue.name}에 한 번 가면 기준이 바뀐다. 다른 데 가면 비교하게 되니까.`,
-      `${venue.name}${_eN} 사진보다 실물이 낫다. ${venue.district}에서 이 정도 공간감은 쉽게 찾기 어렵다.`,
-      `${venue.name}에 갔다 온 사람들 후기가 하나같이 같다. "또 가고 싶다." 그 이유를 직접 확인해봐라.`,
+      `${venue.name}에 갈 때는 이름보다 주소를 먼저 저장해 두자. 비슷한 이름이 많아 검색만으로는 다른 곳에 닿기 쉽다.`,
+      `여는 시각은 바뀔 수 있다. ${venue.name}에 나서기 전에 전화로 한 번 확인하면 문 앞에서 돌아서는 일이 없다.`,
+      `처음이라면 평일이 편하다. ${venue.name}에서 어떤 자리가 맞는지 천천히 살펴볼 수 있다.`,
+      `일행이 따로 온다면 ${venue.name} 앞에서 모이기로 하자. 안에서는 전화가 잘 들리지 않는다.`,
+      `${venue.name}에서 나올 시각을 먼저 정해 두면 돌아가는 길이 편하다. 새벽에는 차를 부르는 사람이 몰린다.`,
     ];
     for (const p of _pool) {
       if ((_rc * _nLen) / _rl * 100 >= 1.5) break;
@@ -295,12 +291,12 @@ export default function VenueDetailPage({ params }: Props) {
   const densityDiluterTexts: string[] = [];
   if (!ad?.strict && (_rc * _nLen) / _rl * 100 > 2.5) {
     const _dilPool = [
-      `${venue.district}에서 이 정도 분위기를 갖춘 곳은 손에 꼽는다. 현장의 공기, 조명, 사운드가 ���들어내는 경���은 글로 전달하기 어렵다. 직접 가봐야 이해되는 종류다.`,
-      `방문 전에 전화 한 통이면 당일 상황을 바로 파악할 수 있다. 좌석 여부, 대기 시간, 특별 이벤트까지 확인 가능하다. 이 5분이 ���패 없는 저녁을 만들어준다.`,
-      `${venue.district} ��대는 저녁이 되면 분위기가 확 달라진다. 주변 ��권과 연계하면 1차부터 3차까지 자연스러운 동선이 만들어진다. ��사부터 시작하면 더 좋다.`,
-      `신분��은 반드시 지참하자. 만 19�� 이상만 입장 가능하며, 주민등록증이나 운전면허증, 여권이 필요하다. 없으면 입장 자체가 불가능하다.`,
-      `새벽 시간대에는 택시 잡기가 쉽지 않을 수 있다. 호출 앱을 미리 설치하거나 대리운전 번호를 저장해두면 귀가가 수월하다. ��중교통 막차 시간도 ���크하자.`,
-      `처음 방문이라면 주말보다 평일을 추천한다. 여유 있을 때 가야 공간을 제대로 살펴볼 수 있고, 직원 응대도 한결 세심���진다. 편하게 즐기자.`,
+      `저녁 약속은 만나는 시각보다 헤어지는 시각이 더 중요하다. 다음 날 일정이 있는 사람이 한 명이라도 있으면 처음부터 말해 두자.`,
+      `전화할 때는 인원과 도착 시각, 처음인지 아닌지를 차례로 말하면 된다. 일 분이면 끝나고, 문 앞에서 기다리는 시간이 줄어든다.`,
+      `주민등록증이나 운전면허증, 여권 가운데 하나를 챙기자. 만 19세 이상만 들어갈 수 있고 입구에서 확인한다.`,
+      `새벽에는 택시를 부르는 사람이 몰린다. 부르는 앱을 미리 깔아 두고, 술을 마셨다면 대리운전을 부른다.`,
+      `처음 가는 날에는 평일 저녁이 낫다. 자리를 고를 여유가 있고 궁금한 것을 물어보기도 쉽다.`,
+      `음료 잔은 자리를 비울 때 두고 가지 말자. 어디를 가든 지키는 것이 좋은 약속이다.`,
     ];
     for (const p of _dilPool) {
       if ((_rc * _nLen) / _rl * 100 <= 2.5) break;
@@ -331,7 +327,6 @@ export default function VenueDetailPage({ params }: Props) {
     address: ad && !ad.inquiry
       ? { '@type': 'PostalAddress', streetAddress: (ad.strict && !ad.address_street) ? undefined : ad.address_street, addressLocality: ad.address_locality, addressRegion: ad.address_region, addressCountry: 'KR' }
       : { '@type': 'PostalAddress', streetAddress: venue.address || undefined, addressLocality: venue.district, addressRegion: venue.region, addressCountry: 'KR' },
-    openingHours: venue.hours || undefined,
     url: `${SITE_URL}/${venue.cat_slug}/${venue.slug}/`,
   };
   const faqLd = {
@@ -443,7 +438,7 @@ export default function VenueDetailPage({ params }: Props) {
           {(!ad?.strict || vc.prologue) && (
           <section className="detail-section">
             <div className="container narrow">
-              <h2>{vc.prologueTitle || `${year}년 방문 가이드`}</h2>
+              <h2>{vc.prologueTitle || '가기 전에 볼 것'}</h2>
               <div dangerouslySetInnerHTML={{ __html: _rd(vc.prologue) }} />
             </div>
           </section>
@@ -716,7 +711,7 @@ export default function VenueDetailPage({ params }: Props) {
                   <tr><th>카테고리</th><td>{catLabel}</td><td>{CAT_SLUG_TO_LABEL[related[0].cat_slug] || related[0].category}</td></tr>
                   {venue.hours && <tr><th>영업시간</th><td>{venue.hours}</td><td>{related[0].hours || '문의'}</td></tr>}
                   {venue.station && <tr><th>교통</th><td>{venue.station}</td><td>{related[0].station || '문의'}</td></tr>}
-                  {!ad?.strict && <tr><th>분위기</th><td>{venue.card_hook}</td><td>{related[0].card_hook}</td></tr>}
+                  {!ad?.strict && <tr><th>한 줄로</th><td>{venue.card_hook}</td><td>{related[0].card_hook}</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -731,7 +726,7 @@ export default function VenueDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 스와이프 갤러리 (6장 + 사진별 캡션) — strict 쪽은 가게와 무관한 그림이라 싣지 않는다 */}
+      {/* 스와이프 갤러리 (6장) — strict 쪽은 가게와 무관한 그림이라 싣지 않는다 */}
       {!ad?.strict && (
       <section className="detail-section">
         <div className="container narrow">
