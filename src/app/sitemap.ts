@@ -4,7 +4,8 @@ import { isNoindexPath } from '../lib/noindex';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const venues = getAllVenues();
-  const now = new Date().toISOString();
+  /* 글을 마지막으로 고친 날. 올릴 때마다 오늘로 적으면 구글 사이트맵 안내(정말 고쳤을 때만)에 어긋난다. 글을 고치면 이 날짜도 고친다 */
+  const now = '2026-12-27';
 
   const staticPages = [
     { url: SITE_URL + '/', lastModified: now, changeFrequency: 'weekly' as const, priority: 1.0 },

@@ -10,11 +10,10 @@ writeFileSync('dist/index.html', readFileSync('dedicated/home.html', 'utf8'));
 let 더함 = 0;
 if (existsSync('dist/sitemap.xml')) {
   let sm = readFileSync('dist/sitemap.xml', 'utf8');
-  const 오늘 = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   for (const d of 쪽들) {
     const loc = `${HOST}/${d}/`;
     if (sm.includes(`<loc>${loc}</loc>`)) continue;
-    sm = sm.replace('</urlset>', `<url><loc>${loc}</loc><lastmod>${오늘}</lastmod></url>\n</urlset>`); 더함++;
+    sm = sm.replace('</urlset>', `<url><loc>${loc}</loc></url>\n</urlset>`); 더함++;
   }
   // ③ 일산76-2 지적 고침(2026-11-13): strict 광고주 쪽(src/data/venue-ads.json)의 <url> 에 새 카드 그림 줄 — 다른 쪽은 그대로
   {

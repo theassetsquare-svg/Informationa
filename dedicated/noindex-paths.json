@@ -3,11 +3,6 @@
   "_읽는곳": "src/lib/noindex.ts(쪽 틀 generateMetadata · sitemap.ts) · public 머리 설정 파일(손으로 같은 목록)",
   "paths": [
     {
-      "path": "/night/ansan-hit-night/",
-      "shop": "안산히트나이트",
-      "representative": "https://cityguide-memo.netlify.app/ansan-hit-night/"
-    },
-    {
       "path": "/night/bucheon-gorae-night/",
       "shop": "부천고래나이트",
       "representative": "https://ee.nolcool.com/v/bucheon-gorae-night/"
@@ -17,21 +12,6 @@
       "shop": "부산아시아드나이트",
       "representative": "https://d.nolcool.com/hall/busan-asiad-night-3/",
       "job": "네이버70-1(2026-11-08) 겹침 쪽 — 대표 쪽 색인됨(개별 확인 2026-11-08) 뒤 · 맨 위 링크 한 줄은 dedicated/naver70-top-links.json"
-    },
-    {
-      "path": "/night/cheonan-korea-night/",
-      "shop": "천안코리아나이트",
-      "representative": "https://infotalk.netlify.app/night/cheonan-korea-night/"
-    },
-    {
-      "path": "/night/cheonan-stardom-night/",
-      "shop": "천안스타돔나이트",
-      "representative": "https://infotalk.netlify.app/night/cheonan-stardome-night/"
-    },
-    {
-      "path": "/night/daegu-babamba-night/",
-      "shop": "대구바밤바나이트",
-      "representative": "https://cityguide-memo.netlify.app/daegu-babamba-night/"
     },
     {
       "path": "/night/daegu-hobak-night/",
@@ -47,11 +27,6 @@
       "path": "/night/gildong-chance-night/",
       "shop": "길동찬스나이트",
       "representative": "https://g.nolcool.com/hall/gildong-chance-night/"
-    },
-    {
-      "path": "/night/gumi-hobak-night/",
-      "shop": "구미호박나이트",
-      "representative": "https://infotalk.netlify.app/night/gumi-hobak-night/"
     },
     {
       "path": "/night/guri-hobak-night/",
@@ -74,29 +49,14 @@
       "representative": "https://j.nolcool.com/access/ilsan-shampoo-night/"
     },
     {
-      "path": "/night/incheon-arabian-night/",
-      "shop": "인천아라비안나이트",
-      "representative": "https://infotalk.netlify.app/night/incheon-arabian-night/"
-    },
-    {
       "path": "/night/jeju-night/",
       "shop": "제주도나이트",
       "representative": "https://d.nolcool.com/hall/jeju-night/"
     },
     {
-      "path": "/night/osan-hobak-night/",
-      "shop": "오산호박나이트",
-      "representative": "https://townlife-note.netlify.app/osan-hobak-night/"
-    },
-    {
       "path": "/night/pyeongtaek-hobak-night/",
       "shop": "평택호박나이트",
       "representative": "https://d.nolcool.com/hall/pyeongtaek-hobak-night/"
-    },
-    {
-      "path": "/night/seosan-hobak-night/",
-      "shop": "서산호박나이트",
-      "representative": "https://localinfo-desk.netlify.app/seosan-hobak-night/"
     },
     {
       "path": "/night/suyu-shampoo-night/",
@@ -114,11 +74,6 @@
       "representative": "https://b.nolcool.com/area/weekend/"
     },
     {
-      "path": "/night/ulsan-newworld-night/",
-      "shop": "울산뉴월드나이트",
-      "representative": "https://townlife-note.netlify.app/ulsan-newworld-night/"
-    },
-    {
       "path": "/room/haeundae-goguryeo/",
       "shop": "해운대고구려",
       "representative": "https://gg.nolcool.com/venue/haeundae-goguryeo/"
@@ -128,5 +83,6 @@
       "shop": "일산룸",
       "representative": "https://ee.nolcool.com/v/ilsan-room/"
     }
-  ]
+  ],
+  "_2027-01-03": "대표 쪽이 있던 넷리파이 사이트가 사라져서 가게 9곳은 이 사이트 쪽이 대신 검색에 나오게 함(목록에서 뺌)"
 }
